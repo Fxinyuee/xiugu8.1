@@ -1,0 +1,4785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI短剧作品集《锈骨》｜东方灵脉古武×废土机械赛博仙侠短片，完整世界观、九幕剧本、角色/场景/武器道具全设定、分镜VFX资产展示，AI全流程影视创作项目">
+  <meta name="keywords" content="AI短剧,AI影视创作,赛博仙侠短片,锈骨,灵脉古武机械,影视设定集,短片作品集">
+  <title>作品集｜锈骨 - AI原创东方奇幻短剧</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #070706;
+      --ash: #151515;
+      --charcoal: #22211f;
+      --paper: #eee4d0;
+      --muted: rgba(238, 228, 208, .68);
+      --faint: rgba(238, 228, 208, .42);
+      --gold: #c49345;
+      --cinnabar: #b72b24;
+      --jade: #3a6b61;
+      --steel: #95b9bd;
+      --line: rgba(196, 147, 69, .24);
+      --max: 1460px;
+      --nav: 13.25rem;
+      --type-section: clamp(2.15rem, 3vw, 3.35rem);
+      --type-feature: clamp(1.75rem, 2.2vw, 2.25rem);
+      --type-card-title: 1.34rem;
+      --type-body: 1.08rem;
+      --type-small: .94rem;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, #050504 0%, #0b0b0a 42%, #060605 100%);
+      color: var(--paper);
+      font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      line-height: 1.72;
+      overflow-x: hidden;
+      text-rendering: geometricPrecision;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .55;
+      mix-blend-mode: soft-light;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(196, 147, 69, .1), transparent 22rem),
+        radial-gradient(circle at 82% 8%, rgba(58, 107, 97, .12), transparent 24rem),
+        url("data:image/svg+xml,%3Csvg width='260' height='260' viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -12vh -8vw;
+      z-index: 21;
+      pointer-events: none;
+      opacity: .13;
+      background-image:
+        repeating-linear-gradient(112deg, transparent 0 2.6rem, rgba(149, 185, 189, .16) 2.66rem, transparent 2.76rem),
+        repeating-linear-gradient(0deg, transparent 0 18rem, rgba(238, 228, 208, .08) 18.08rem, transparent 18.16rem);
+      mix-blend-mode: screen;
+      animation: atmosphereDrift 18s linear infinite;
+    }
+    @keyframes atmosphereDrift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-3rem, 2rem, 0);
+      }
+    }
+    body.modal-open {
+      overflow: hidden;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    button {
+      font: inherit;
+    }
+    ::selection {
+      background: rgba(196, 147, 69, .36);
+      color: var(--paper);
+    }
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+    .serif {
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      font-weight: 900;
+    }
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: 1rem;
+      z-index: 100;
+      transform: translateY(-150%);
+      padding: .55rem .8rem;
+      background: var(--gold);
+      color: #100d08;
+      transition: transform .2s ease;
+    }
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .site-nav {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--nav);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.35rem;
+      padding: 1.65rem 1rem 1.45rem;
+      background:
+        linear-gradient(180deg, rgba(25, 20, 14, .95), rgba(9, 9, 8, .92)),
+        rgba(15, 15, 14, .9);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      box-shadow: 1rem 0 3rem rgba(0, 0, 0, .24);
+    }
+    .site-nav::after {
+      content: "";
+      position: absolute;
+      inset: 1.2rem .55rem 1.2rem auto;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(196, 147, 69, .42), transparent);
+      pointer-events: none;
+    }
+    .brand-mark {
+      align-self: center;
+      writing-mode: vertical-rl;
+      color: var(--gold);
+      font-size: 1.86rem;
+      letter-spacing: .18em;
+      line-height: 1;
+      padding: .42rem .32rem;
+      text-shadow: 0 0 18px rgba(196, 147, 69, .18);
+    }
+    .site-nav ul {
+      counter-reset: nav-section;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .56rem;
+      align-items: stretch;
+    }
+    .site-nav ul a {
+      counter-increment: nav-section;
+      position: relative;
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      align-items: center;
+      color: rgba(238, 228, 208, .58);
+      font-size: 1rem;
+      line-height: 1.28;
+      letter-spacing: .02em;
+      white-space: nowrap;
+      padding: .68rem .8rem;
+      border-left: 2px solid transparent;
+      background: transparent;
+      transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
+    }
+    .site-nav ul a::before {
+      content: "0" counter(nav-section);
+      color: rgba(196, 147, 69, .72);
+      font-size: .76rem;
+      letter-spacing: .11em;
+    }
+    .brand-mark:hover,
+    .site-nav ul a:hover,
+    .site-nav ul a.is-active {
+      color: var(--gold);
+    }
+    .site-nav ul a:hover,
+    .site-nav ul a.is-active {
+      border-left-color: var(--gold);
+      background: linear-gradient(90deg, rgba(196, 147, 69, .16), rgba(196, 147, 69, .02));
+      transform: translateX(2px);
+    }
+    .nav-note {
+      margin-top: auto;
+      writing-mode: vertical-rl;
+      align-self: center;
+      color: rgba(238, 228, 208, .34);
+      font-size: .82rem;
+      letter-spacing: .22em;
+      line-height: 1;
+    }
+    .mobile-nav {
+      display: none;
+    }
+    .sound-toggle {
+      position: fixed;
+      right: 1.1rem;
+      bottom: 1.1rem;
+      z-index: 70;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      min-width: 7.2rem;
+      padding: .62rem .82rem;
+      border: 1px solid rgba(196, 147, 69, .38);
+      background:
+        linear-gradient(145deg, rgba(27, 26, 24, .9), rgba(7, 7, 6, .92));
+      color: rgba(238, 228, 208, .78);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, .28);
+      backdrop-filter: blur(14px);
+      cursor: pointer;
+      transition: color .25s ease, border-color .25s ease, transform .25s ease, background .25s ease;
+    }
+    .sound-toggle:hover {
+      transform: translateY(-2px);
+      border-color: rgba(196, 147, 69, .62);
+      color: var(--gold);
+    }
+    .sound-toggle .sound-icon {
+      width: 1.45rem;
+      height: 1.45rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(196, 147, 69, .24);
+      color: var(--gold);
+      font-size: .92rem;
+      line-height: 1;
+    }
+    .sound-toggle .sound-label {
+      font-size: .92rem;
+      letter-spacing: .12em;
+    }
+    main {
+      margin-left: var(--nav);
+    }
+    .section {
+      position: relative;
+      padding: clamp(3.8rem, 5vw, 5.4rem) clamp(1.4rem, 2.6vw, 3.2rem);
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .section:not(.hero)::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      z-index: 2;
+      background: linear-gradient(90deg, transparent, rgba(238, 228, 208, .055), transparent);
+      pointer-events: none;
+    }
+    .section:not(.hero)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .62;
+      background-image:
+        linear-gradient(115deg, rgba(238, 228, 208, .035), transparent 18%, transparent 74%, rgba(149, 185, 189, .025)),
+        repeating-linear-gradient(90deg, transparent 0 7.4rem, rgba(238, 228, 208, .026) 7.45rem, transparent 7.52rem),
+        repeating-linear-gradient(0deg, transparent 0 4.8rem, rgba(196, 147, 69, .018) 4.86rem, transparent 4.92rem);
+      background-repeat: no-repeat, repeat, repeat;
+      background-size: cover, 7.52rem 100%, 100% 4.92rem;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    }
+    .section-inner {
+      position: relative;
+      z-index: 1;
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+    .section-inner > * {
+      position: relative;
+      z-index: 1;
+    }
+    .section-bridge {
+      position: relative;
+      scroll-margin-top: 0;
+      margin-left: 0;
+      min-height: 100vh;
+      padding: clamp(4.5rem, 8vw, 7rem) clamp(1.4rem, 2.6vw, 3.2rem);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 52%, rgba(149, 185, 189, .085), transparent 20rem),
+        radial-gradient(circle at 28% 45%, rgba(183, 43, 36, .11), transparent 25rem),
+        linear-gradient(180deg, rgba(7, 7, 6, 1) 0%, rgba(9, 9, 8, .98) 18%, rgba(14, 14, 13, .96) 50%, rgba(7, 7, 6, 1) 100%);
+    }
+    .section-bridge::before,
+    .section-bridge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .section-bridge::before {
+      background:
+        linear-gradient(90deg, rgba(7, 7, 6, .9), transparent 28%, transparent 72%, rgba(7, 7, 6, .9)),
+        linear-gradient(180deg, rgba(7, 7, 6, .96), transparent 32%, transparent 68%, rgba(7, 7, 6, .96));
+    }
+    .section-bridge::after {
+      opacity: .18;
+      background-image:
+        repeating-linear-gradient(0deg, transparent 0 5px, rgba(238, 228, 208, .05) 6px),
+        radial-gradient(circle at 50% 50%, rgba(238, 228, 208, .18), transparent 36rem);
+      mix-blend-mode: screen;
+    }
+    .section-bridge-inner {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 860px);
+      margin: 0 auto;
+      display: block;
+      text-align: center;
+    }
+    .section-bridge span {
+      display: none;
+    }
+    .section-bridge p {
+      margin: 0;
+      color: rgba(238, 228, 208, .86);
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      font-size: clamp(1.5rem, 2.35vw, 2.45rem);
+      line-height: 1.72;
+      letter-spacing: .08em;
+      text-shadow: 0 0 28px rgba(238, 228, 208, .12), 0 2px 18px rgba(0, 0, 0, .85);
+    }
+    @media (min-width: 1200px) {
+      .section-inner {
+        left: 0;
+      }
+      .section-bridge-inner {
+        transform: none;
+      }
+    }
+    @media (min-width: 1800px) {
+      .section-inner {
+        left: 0;
+      }
+    }
+    .section-bridge-inner::after {
+      content: "继续下滑";
+      display: inline-flex;
+      align-items: center;
+      gap: .62rem;
+      margin-top: clamp(2rem, 4vw, 3.4rem);
+      color: rgba(238, 228, 208, .34);
+      font-size: .82rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .section-bridge-inner::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: clamp(-4rem, -5vw, -2.5rem);
+      width: 1px;
+      height: clamp(2rem, 4vw, 3.2rem);
+      background: linear-gradient(180deg, rgba(238, 228, 208, .28), transparent);
+      transform: translateX(-50%);
+      opacity: .7;
+    }
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      padding: 0 clamp(.45rem, .75vw, 1.4rem) 3.6rem;
+      background:
+        radial-gradient(circle at 8% 68%, rgba(183, 43, 36, .16), transparent 22rem),
+        #030303;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, #030303 0, rgba(3, 3, 3, .98) 3.4rem, rgba(3, 3, 3, 0) 7.2rem),
+        linear-gradient(90deg, rgba(7, 7, 6, .76), rgba(7, 7, 6, .12) 38%, rgba(7, 7, 6, .16) 72%, rgba(7, 7, 6, .34)),
+        linear-gradient(0deg, rgba(7, 7, 6, .88), rgba(7, 7, 6, .12) 34%, rgba(7, 7, 6, .18));
+      transform: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 1;
+      height: 34vh;
+      background: linear-gradient(0deg, var(--ink), rgba(7, 7, 6, .72) 35%, transparent);
+      pointer-events: none;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(.92) contrast(1.06) brightness(.82);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(660px, 100%);
+      padding: 1.35rem 0 1.35rem 1.35rem;
+      border-left: 1px solid rgba(196, 147, 69, .52);
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.3rem, 4.8vw, 4.6rem);
+      line-height: 1;
+      letter-spacing: .14em;
+      text-shadow: 0 0 18px rgba(0, 0, 0, .92);
+    }
+    .hero-kicker {
+      margin: 1.35rem 0 0;
+      color: var(--cinnabar);
+      font-size: 1.05rem;
+      letter-spacing: .22em;
+      font-weight: 700;
+    }
+    .hero-copy {
+      width: min(580px, 100%);
+      margin: 1.1rem 0 1.55rem;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.85;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
+    }
+    .hero-actions .btn:only-child {
+      min-width: 12.4rem;
+    }
+    .btn {
+      position: relative;
+      min-width: 10.8rem;
+      min-height: 3.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .78rem;
+      padding: .82rem 1.35rem;
+      overflow: hidden;
+      border: 1px solid rgba(196, 147, 69, .46);
+      background:
+        linear-gradient(90deg, rgba(196, 147, 69, .16), rgba(7, 7, 6, .46) 42%, rgba(7, 7, 6, .28)),
+        rgba(7, 7, 6, .48);
+      color: var(--paper);
+      font-weight: 700;
+      letter-spacing: .1em;
+      box-shadow: inset 0 0 0 1px rgba(238, 228, 208, .03), 0 14px 34px rgba(0, 0, 0, .22);
+      cursor: pointer;
+      transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: linear-gradient(110deg, transparent, rgba(238, 228, 208, .16), transparent);
+      transform: translateX(-120%);
+      transition: transform .45s ease, opacity .25s ease;
+    }
+    .btn::after {
+      content: "›";
+      position: relative;
+      color: var(--gold);
+      font-size: 1.35rem;
+      line-height: 1;
+      transition: transform .25s ease, color .25s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background:
+        linear-gradient(90deg, rgba(196, 147, 69, .24), rgba(7, 7, 6, .62) 48%, rgba(7, 7, 6, .34)),
+        rgba(7, 7, 6, .62);
+      color: #fff4dd;
+      box-shadow: inset 0 0 0 1px rgba(238, 228, 208, .08), 0 18px 42px rgba(0, 0, 0, .32);
+    }
+    .btn:hover::before {
+      opacity: 1;
+      transform: translateX(120%);
+    }
+    .btn:hover::after {
+      transform: translateX(.25rem);
+      color: #f2c16a;
+    }
+    .btn.secondary {
+      color: rgba(238, 228, 208, .78);
+      border-color: rgba(196, 147, 69, .3);
+      background: rgba(7, 7, 6, .28);
+      font-weight: 600;
+    }
+    .btn.secondary::after {
+      color: rgba(196, 147, 69, .72);
+    }
+    .hero-strip {
+      position: absolute;
+      right: clamp(1.25rem, 5vw, 4rem);
+      bottom: 1.55rem;
+      z-index: 3;
+      display: flex;
+      gap: 1rem;
+      color: rgba(238, 228, 208, .42);
+      font-size: .75rem;
+      letter-spacing: .18em;
+    }
+    .intro {
+      background:
+        linear-gradient(140deg, rgba(58, 107, 97, .13), transparent 34%),
+        linear-gradient(180deg, #070706 0%, #10100f 54%, #080807 100%);
+    }
+    .intro::after {
+      opacity: .78;
+      background-image:
+        linear-gradient(90deg, rgba(7, 7, 6, .22), rgba(7, 7, 6, .5) 48%, rgba(7, 7, 6, .86)),
+        url("assets/xiugu-world-panel.webp"),
+        linear-gradient(120deg, transparent 0 34%, rgba(149, 185, 189, .045) 34.2%, transparent 34.8%),
+        linear-gradient(120deg, transparent 0 56%, rgba(196, 147, 69, .04) 56.15%, transparent 56.7%),
+        repeating-linear-gradient(90deg, transparent 0 8rem, rgba(149, 185, 189, .03) 8.05rem, transparent 8.12rem);
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+      background-size: cover, min(78vw, 62rem) auto, cover, cover, 8.12rem 100%;
+      background-position: center, left max(0rem, 5vw) center, center, center, center;
+      filter: saturate(.62) contrast(1.04);
+    }
+    .intro.section {
+      padding-top: clamp(3rem, 5vw, 4rem);
+      padding-bottom: clamp(3rem, 5vw, 4rem);
+    }
+    .promo {
+      padding-top: clamp(1.8rem, 2.6vw, 2.6rem);
+      padding-bottom: clamp(1.8rem, 2.6vw, 2.6rem);
+      background:
+        linear-gradient(180deg, #080807 0%, #11100e 48%, #070706 100%);
+    }
+    .promo::after {
+      opacity: .68;
+      background-image:
+        linear-gradient(115deg, rgba(7, 7, 6, .72), rgba(7, 7, 6, .24) 42%, rgba(7, 7, 6, .86)),
+        url("assets/xiugu-drama-poster.webp"),
+        url("assets/xiugu-title-design.webp"),
+        repeating-linear-gradient(90deg, transparent 0 6.2rem, rgba(238, 228, 208, .025) 6.26rem, transparent 6.34rem);
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+      background-size: cover, auto min(92%, 42rem), auto min(82%, 38rem), 6.34rem 100%;
+      background-position: center, left 4vw center, right 6vw center, center;
+      filter: saturate(.56) contrast(1.06);
+    }
+    .promo .section-inner,
+    .merch .section-inner {
+      width: min(100%, 1380px);
+    }
+    .promo-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: clamp(1.35rem, 2.4vw, 2.1rem);
+    }
+    .promo-heading {
+      padding-top: .15rem;
+    }
+    .promo-heading .eyebrow {
+      margin-bottom: .9rem;
+    }
+    .promo-heading h2 {
+      margin: 0;
+      font-size: clamp(2.45rem, 4vw, 4rem);
+      line-height: 1.05;
+    }
+    .promo-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, min(42vw, 430px)));
+      justify-content: center;
+      align-items: start;
+      gap: clamp(1rem, 1.6vw, 1.4rem);
+      margin-top: 0;
+    }
+    .promo-media {
+      width: 100%;
+      max-width: 430px;
+      justify-self: center;
+      margin: 0;
+      padding: .45rem;
+      border: 1px solid rgba(196, 147, 69, .38);
+      background: #080807;
+      box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .3);
+    }
+    .promo-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: contain;
+      background: #020202;
+    }
+    .promo-art {
+      width: 100%;
+      max-width: 430px;
+      margin: 0;
+      padding: .45rem;
+      border: 1px solid rgba(196, 147, 69, .38);
+      background: #080807;
+      box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .3);
+    }
+    .promo-art img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: contain;
+      background: #020202;
+    }
+    .promo-caption {
+      margin-top: .5rem;
+      color: var(--faint);
+      font-size: .82rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .merch {
+      background:
+        linear-gradient(180deg, #080807 0%, #11100e 48%, #070706 100%);
+    }
+    .merch::after {
+      opacity: .7;
+      background-image:
+        linear-gradient(115deg, rgba(7, 7, 6, .74), rgba(7, 7, 6, .24) 42%, rgba(7, 7, 6, .86)),
+        radial-gradient(circle at 22% 12%, rgba(196, 147, 69, .12), transparent 22rem),
+        radial-gradient(circle at 82% 18%, rgba(149, 185, 189, .1), transparent 20rem),
+        repeating-linear-gradient(90deg, transparent 0 6.2rem, rgba(238, 228, 208, .025) 6.26rem, transparent 6.34rem);
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+      background-size: cover, cover, cover, 6.34rem 100%;
+      background-position: center;
+    }
+    .merch-head {
+      grid-template-columns: minmax(18rem, .78fr) minmax(0, 1fr);
+      margin-bottom: clamp(1.5rem, 3vw, 2.6rem);
+    }
+    .merch-standee-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(.9rem, 1.5vw, 1.25rem);
+      align-items: stretch;
+    }
+    .merch-category-title {
+      margin: clamp(1.25rem, 2vw, 1.8rem) 0 .8rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: var(--gold);
+      font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+      line-height: 1.2;
+      letter-spacing: .12em;
+    }
+    .merch-category-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(196, 147, 69, .42), transparent);
+    }
+    .merch-standee {
+      position: relative;
+      margin: 0;
+      padding: .62rem;
+      border: 1px solid rgba(196, 147, 69, .28);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01)),
+        rgba(7, 7, 6, .7);
+      box-shadow: 0 1.2rem 2.8rem rgba(0, 0, 0, .28);
+      overflow: hidden;
+    }
+    .merch-standee::before {
+      content: "";
+      position: absolute;
+      inset: .62rem;
+      border: 1px solid rgba(238, 228, 208, .055);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .merch-standee img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      background: #efe8dc;
+      filter: saturate(.92) contrast(1.04);
+    }
+    .merch-standee figcaption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-top: .55rem;
+      color: rgba(238, 228, 208, .74);
+      font-size: .86rem;
+      line-height: 1.35;
+      letter-spacing: .1em;
+    }
+    .merch-standee figcaption span {
+      color: var(--gold);
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .merch-accessories {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .85rem;
+    }
+    .merch-accessory {
+      min-height: 100%;
+      padding: .62rem;
+      border: 1px solid rgba(149, 185, 189, .16);
+      background:
+        linear-gradient(145deg, rgba(149, 185, 189, .07), rgba(255, 255, 255, .012)),
+        rgba(7, 7, 6, .5);
+      overflow: hidden;
+    }
+    .merch-accessory img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      background: #efe8dc;
+      filter: saturate(.92) contrast(1.04);
+    }
+    .merch-accessory-copy {
+      padding: .86rem .38rem .25rem;
+    }
+    .merch-accessory strong {
+      display: block;
+      color: var(--gold);
+      font-size: .96rem;
+      letter-spacing: .14em;
+    }
+    .merch-accessory p {
+      margin: .55rem 0 0;
+      color: rgba(238, 228, 208, .62);
+      font-size: .92rem;
+      line-height: 1.62;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: center;
+    }
+    .intro .split {
+      grid-template-columns: minmax(0, 1.55fr) minmax(21rem, .68fr);
+      gap: clamp(1.6rem, 3vw, 3rem);
+      align-items: start;
+    }
+    .intro .section-inner {
+      width: min(100%, 1680px);
+    }
+    .intro .split > div {
+      width: 100%;
+      margin: 0;
+      display: block;
+      padding-top: .15rem;
+    }
+    .intro .eyebrow {
+      margin-bottom: .75rem;
+      font-size: .82rem;
+      letter-spacing: .2em;
+    }
+    .intro .lead {
+      margin-top: 0;
+      max-width: 34rem;
+      font-size: 1.05rem;
+      line-height: 1.86;
+      color: rgba(238, 228, 208, .72);
+    }
+    .intro .lead + .lead {
+      margin-top: .85rem;
+    }
+    .world-anchors {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+      margin-top: 1.15rem;
+    }
+    .world-anchor {
+      min-height: 8rem;
+      padding: .95rem;
+      border: 1px solid rgba(238, 228, 208, .08);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .012)),
+        rgba(7, 7, 6, .34);
+    }
+    .world-anchor strong {
+      display: block;
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: .12em;
+    }
+    .world-anchor span {
+      display: block;
+      margin-top: .55rem;
+      color: rgba(238, 228, 208, .68);
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+    .intro .stats {
+      grid-column: auto;
+    }
+    .intro h2 {
+      font-size: clamp(2rem, 2.45vw, 3rem);
+      white-space: nowrap;
+      line-height: 1.14;
+      max-width: none;
+      letter-spacing: .05em;
+    }
+    .intro .divider {
+      margin: .65rem 0 1rem;
+      width: 5.6rem;
+    }
+    .visual-panel {
+      width: 100%;
+      margin: 0;
+      border: 1px solid var(--line);
+      padding: clamp(.25rem, .45vw, .45rem);
+      background: #090908;
+      box-shadow: inset 0 0 0 1px rgba(238, 228, 208, .03), 0 1.8rem 3.5rem rgba(0, 0, 0, .24);
+    }
+    .visual-panel img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #050505;
+    }
+    .visual-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .7rem .35rem .05rem;
+      color: var(--faint);
+      font-size: .78rem;
+    }
+    .visual-caption strong {
+      color: var(--paper);
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+    h2 {
+      margin: 0;
+      font-size: var(--type-section);
+      line-height: 1.12;
+      letter-spacing: .045em;
+      text-wrap: balance;
+    }
+    .lead {
+      max-width: 70ch;
+      margin: 1.35rem 0 0;
+      color: var(--muted);
+      font-size: var(--type-body);
+      line-height: 1.78;
+    }
+    .divider {
+      width: 7rem;
+      height: 1px;
+      margin: 1.45rem 0;
+      background: linear-gradient(90deg, var(--gold), var(--cinnabar), transparent);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .75rem;
+      margin-top: 2rem;
+    }
+    .stat {
+      min-height: 6.4rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: var(--type-feature);
+      line-height: 1.1;
+    }
+    .stat span {
+      display: block;
+      margin-top: .25rem;
+      color: var(--faint);
+      font-size: .78rem;
+    }
+    .story {
+      background:
+        radial-gradient(circle at var(--story-glow-x, 50%) 18%, var(--story-glow, rgba(196, 147, 69, .12)), transparent 28rem),
+        linear-gradient(180deg, #080807 0%, #10100f 52%, #090908 100%);
+      transition: background .45s ease;
+    }
+    .story::after {
+      opacity: .7;
+      background-image:
+        linear-gradient(180deg, rgba(7, 7, 6, .76), rgba(7, 7, 6, .18) 42%, rgba(7, 7, 6, .82)),
+        url("assets/story-chapter-07.webp"),
+        url("assets/story-fire-rescue.webp"),
+        repeating-linear-gradient(90deg, transparent 0 10rem, rgba(196, 147, 69, .03) 10.05rem, transparent 10.15rem),
+        repeating-linear-gradient(0deg, transparent 0 .52rem, rgba(238, 228, 208, .014) .56rem, transparent .62rem);
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+      background-size: cover, min(66vw, 58rem) auto, min(36vw, 30rem) auto, 10.15rem 100%, 100% .62rem;
+      background-position: center, right -6vw top 6%, left 3vw bottom 10%, center, center;
+      filter: saturate(.56) contrast(1.1);
+    }
+    .story .section-inner {
+      width: min(100%, 1740px);
+      display: grid;
+      justify-items: center;
+      text-align: center;
+    }
+    .story .lead {
+      max-width: 54rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .story-carousel {
+      width: 100%;
+      margin-top: 2.8rem;
+    }
+    .story-timeline {
+      position: relative;
+      width: min(100%, 1500px);
+      margin: 1.5rem auto .6rem;
+      padding: .6rem 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: .7rem;
+    }
+    .story-timeline::before {
+      content: "";
+      position: absolute;
+      left: .6rem;
+      right: .6rem;
+      top: 2.05rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(196, 147, 69, .42), transparent);
+    }
+    .story-step {
+      position: relative;
+      z-index: 1;
+      min-height: 6rem;
+      padding: .95rem .8rem .85rem;
+      border: 1px solid rgba(196, 147, 69, .16);
+      background: rgba(255, 255, 255, .022);
+      color: rgba(238, 228, 208, .72);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .25s ease, border-color .25s ease, background .25s ease, color .25s ease;
+    }
+    .story-step:hover,
+    .story-step.is-active {
+      transform: translateY(-2px);
+      border-color: rgba(196, 147, 69, .58);
+      background: linear-gradient(180deg, rgba(196, 147, 69, .13), rgba(255, 255, 255, .025));
+      color: var(--paper);
+    }
+    .story-step span {
+      display: block;
+      margin-bottom: .45rem;
+      color: var(--gold);
+      font-size: .82rem;
+      letter-spacing: .18em;
+    }
+    .story-step strong {
+      display: block;
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+    .story-step small {
+      display: block;
+      margin-top: .25rem;
+      color: rgba(238, 228, 208, .46);
+      font-size: .92rem;
+      line-height: 1.45;
+    }
+    .story-carousel-shell {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+    }
+    .story-viewport {
+      min-width: 0;
+      overflow: hidden;
+      padding: .2rem;
+    }
+    .story-track {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 20vw;
+      padding: 1.2rem 20vw 1.4rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .story-track::-webkit-scrollbar {
+      display: none;
+    }
+    .story .chapter {
+      position: relative;
+      flex: 0 0 clamp(32rem, 58vw, 58rem);
+      aspect-ratio: auto;
+      min-height: 0;
+      padding: 0;
+      display: grid;
+      grid-template-rows: auto minmax(6.2rem, auto);
+      border: 1px solid rgba(196, 147, 69, .18);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #050505;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, .28);
+      opacity: .72;
+      transform: scale(.92);
+      transform-origin: center;
+      transition: transform .35s ease, opacity .35s ease, border-color .3s ease, box-shadow .3s ease;
+      scroll-snap-align: center;
+    }
+    .story .chapter.is-active {
+      opacity: 1;
+      border-color: rgba(196, 147, 69, .5);
+      box-shadow: 0 26px 58px rgba(0, 0, 0, .44);
+      transform: scale(1.06);
+      z-index: 2;
+    }
+    .story .chapter:hover {
+      border-color: rgba(196, 147, 69, .58);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, .36);
+    }
+    .story .chapter.is-active:hover {
+      transform: translateY(-4px) scale(1.06);
+    }
+    .story .chapter::before {
+      content: attr(data-mark);
+      position: absolute;
+      inset: .9rem .9rem auto auto;
+      color: rgba(238, 228, 208, .06);
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 1;
+      z-index: 1;
+    }
+    .story .chapter::after {
+      display: none;
+    }
+    .story .chapter-visual {
+      position: relative;
+      margin: 0;
+      line-height: 0;
+      border: 0;
+      overflow: hidden;
+      background: #080807;
+    }
+    .story .chapter-visual img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
+      background: #050505;
+    }
+    .story .chapter-text {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      z-index: 2;
+      align-self: auto;
+      text-align: left;
+      padding: clamp(.85rem, 1.4vw, 1.2rem) clamp(1rem, 1.8vw, 1.55rem);
+      border-top: 1px solid rgba(196, 147, 69, .14);
+      background:
+        linear-gradient(90deg, rgba(196, 147, 69, .08), transparent 72%),
+        rgba(7, 7, 6, .96);
+    }
+    .story .chapter small {
+      display: block;
+      color: rgba(238, 228, 208, .84);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, .5);
+      font-size: .96rem;
+    }
+    .story .chapter h3 {
+      margin: .4rem 0 0;
+      font-size: clamp(1.82rem, 2.55vw, 2.62rem);
+      line-height: 1.1;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, .58);
+    }
+    .chapter-narration {
+      margin: .55rem 0 0;
+      color: rgba(238, 228, 208, .68);
+      font-size: 1rem;
+      line-height: 1.58;
+    }
+    .carousel-control {
+      width: 3rem;
+      height: 3rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(196, 147, 69, .28);
+      border-radius: 50%;
+      background: rgba(7, 7, 6, .72);
+      color: var(--paper);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .carousel-control:hover {
+      transform: scale(1.04);
+      border-color: rgba(196, 147, 69, .58);
+      background: rgba(15, 15, 14, .92);
+    }
+    .carousel-control:disabled {
+      opacity: .35;
+      cursor: default;
+    }
+    .characters {
+      background:
+        linear-gradient(180deg, #070706 0%, #0e0e0c 46%, #060605 100%);
+    }
+    .characters::after {
+      opacity: .76;
+      background-image:
+        linear-gradient(90deg, rgba(7, 7, 6, .88), rgba(7, 7, 6, .28) 44%, rgba(7, 7, 6, .9)),
+        url("assets/portrait-linyue-stages.webp"),
+        url("assets/portrait-mechbeast-scene.webp"),
+        repeating-linear-gradient(90deg, transparent 0 6.5rem, rgba(238, 228, 208, .028) 6.56rem, transparent 6.62rem),
+        repeating-linear-gradient(0deg, transparent 0 6.5rem, rgba(196, 147, 69, .022) 6.56rem, transparent 6.62rem);
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+      background-size: cover, min(58vw, 52rem) auto, min(36vw, 30rem) auto, 6.62rem 100%, 100% 6.62rem;
+      background-position: center, left -8vw center, right -2vw top 8%, center, center;
+      filter: saturate(.55) contrast(1.08);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(30rem, .9fr);
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.6rem;
+    }
+    .section-head .lead {
+      max-width: 52rem;
+      margin-top: 0;
+      font-size: var(--type-body);
+      line-height: 1.84;
+    }
+    .section .eyebrow {
+      font-size: 1rem;
+      letter-spacing: .22em;
+    }
+    .section h2 {
+      font-size: var(--type-section);
+      line-height: 1.1;
+      letter-spacing: .02em;
+    }
+    .section .lead {
+      font-size: 1.08rem;
+      line-height: 1.84;
+      color: var(--muted);
+    }
+    .card h3,
+    .prop h3 {
+      font-size: var(--type-card-title);
+      line-height: 1.22;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .cards .card {
+      grid-column: span 2;
+    }
+    .cards [data-character="linyue"] {
+      order: 1;
+    }
+    .cards [data-character="mechbeast"] {
+      order: 2;
+    }
+    .cards [data-character="xiaohe"] {
+      order: 3;
+    }
+    .cards [data-character="suqingyuan"] {
+      grid-column: 2 / span 2;
+      order: 4;
+    }
+    .cards [data-character="xuanqing"] {
+      grid-column: 4 / span 2;
+      order: 5;
+    }
+    .card {
+      position: relative;
+      min-height: auto;
+      padding: 1.05rem;
+      overflow: hidden;
+      border: 1px solid rgba(196, 147, 69, .18);
+      background: linear-gradient(145deg, rgba(34, 33, 31, .96), rgba(7, 7, 6, .98));
+      text-align: left;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .card::before {
+      content: "ARCHIVE";
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      z-index: 2;
+      padding: .28rem .46rem;
+      border: 1px solid rgba(196, 147, 69, .24);
+      background: rgba(7, 7, 6, .66);
+      color: rgba(238, 228, 208, .58);
+      font-size: .68rem;
+      letter-spacing: .16em;
+      transition: color .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: auto 1.05rem .82rem;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      transform: scaleX(.24);
+      transform-origin: left center;
+      opacity: .42;
+      transition: transform .28s ease, opacity .28s ease;
+    }
+    button.card {
+      width: 100%;
+      color: inherit;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(196, 147, 69, .58);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .32);
+    }
+    .card:hover::before,
+    .card:focus-visible::before {
+      color: var(--gold);
+      border-color: rgba(196, 147, 69, .58);
+      background: rgba(196, 147, 69, .08);
+    }
+    .card:hover::after,
+    .card:focus-visible::after {
+      transform: scaleX(1);
+      opacity: .78;
+    }
+    .portrait {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      line-height: 0;
+      overflow: hidden;
+      border: 1px solid rgba(196, 147, 69, .15);
+      background:
+        radial-gradient(circle at 50% 30%, rgba(196, 147, 69, .14), transparent 10rem),
+        linear-gradient(145deg, rgba(58, 107, 97, .2), rgba(7, 7, 6, .95));
+    }
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      filter: saturate(.88) contrast(1.04);
+    }
+    .portrait.portrait-stages {
+      background: #0a0a09;
+    }
+    .portrait.portrait-stages img {
+      object-position: center;
+    }
+    .portrait.portrait-scene {
+      background: #080908;
+    }
+    .portrait.portrait-scene img {
+      object-position: center;
+    }
+    .portrait span {
+      color: rgba(238, 228, 208, .16);
+      font-size: 7.5rem;
+      line-height: 1;
+    }
+    .card h3 {
+      margin: .95rem 0 .22rem;
+      font-size: var(--type-card-title);
+      line-height: 1.2;
+    }
+    .card .role {
+      margin: 0 0 .9rem;
+      color: var(--gold);
+      font-size: 1.08rem;
+      line-height: 1.45;
+    }
+    .card p:last-child {
+      margin: 0;
+      color: var(--faint);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .card .more {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--steel);
+      font-size: .98rem;
+      letter-spacing: .12em;
+    }
+    .gallery {
+      background:
+        radial-gradient(circle at 18% 10%, rgba(196, 147, 69, .08), transparent 22rem),
+        radial-gradient(circle at 82% 18%, rgba(58, 107, 97, .1), transparent 24rem),
+        linear-gradient(180deg, #11110f 0%, #0b0c0b 48%, #070706 100%);
+      padding-left: clamp(1rem, 2.4vw, 2.6rem);
+      padding-right: clamp(1rem, 2.4vw, 2.6rem);
+    }
+    .gallery::after {
+      opacity: .42;
+      background-image:
+        linear-gradient(180deg, rgba(7, 7, 6, .55), rgba(7, 7, 6, .08) 42%, rgba(7, 7, 6, .82)),
+        url("assets/scene-rain-buddha-battle-new.webp"),
+        url("assets/scene-mist-forest.webp"),
+        repeating-linear-gradient(108deg, transparent 0 1.35rem, rgba(149, 185, 189, .025) 1.42rem, transparent 1.5rem);
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+      background-size: cover, min(68vw, 58rem) auto, min(40vw, 32rem) auto, 12rem 12rem;
+      background-position: center, right -8vw top 0, left -4vw bottom 4%, center;
+      filter: saturate(.46) contrast(1.03);
+    }
+    .gallery .section-inner {
+      width: min(100%, 1520px);
+    }
+    .scene-feature {
+      position: relative;
+      width: min(100%, 1240px);
+      margin: 0 auto 1.15rem;
+      border: 1px solid rgba(196, 147, 69, .22);
+      border-radius: .7rem;
+      overflow: hidden;
+      line-height: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .02), rgba(255, 255, 255, 0)),
+        #080807;
+      display: block;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, .22);
+    }
+    .scene-feature img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      object-position: center;
+      background:
+        radial-gradient(circle at 50% 46%, rgba(255, 255, 255, .03), transparent 42%),
+        #050505;
+      transition: opacity .22s ease, transform .28s ease, filter .28s ease;
+    }
+    .scene-feature.is-switching img {
+      opacity: .42;
+      transform: scale(.992);
+      filter: saturate(.92) contrast(.98);
+    }
+    .scene-feature-content {
+      position: static;
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 1.1rem;
+      padding: clamp(.9rem, 1.3vw, 1.15rem) clamp(1rem, 1.6vw, 1.35rem);
+      border-top: 1px solid rgba(196, 147, 69, .18);
+      background:
+        linear-gradient(90deg, rgba(196, 147, 69, .08), rgba(7, 7, 6, .88) 42%, rgba(7, 7, 6, .96));
+      line-height: 1.7;
+    }
+    .scene-feature-content::before {
+      content: "SCENE";
+      display: inline-block;
+      margin-bottom: 0;
+      color: var(--gold);
+      font-size: .74rem;
+      letter-spacing: .22em;
+    }
+    .scene-feature-content > div {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(14rem, .42fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(.8rem, 1.5vw, 1.4rem);
+    }
+    .scene-feature h3 {
+      margin: 0 0 .42rem;
+      font-size: clamp(1.6rem, 2vw, 2.1rem);
+      line-height: 1.12;
+    }
+    .scene-feature p {
+      max-width: 58ch;
+      margin: 0;
+      color: rgba(255, 243, 225, .8);
+      font-size: .96rem;
+      line-height: 1.7;
+    }
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: clamp(.55rem, .8vw, .8rem);
+    }
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1rem, 1.25vw, 1.25rem);
+    }
+    .mini {
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .62rem;
+      cursor: pointer;
+      position: relative;
+      isolation: isolate;
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease, filter .28s ease;
+      background:
+        radial-gradient(circle at 70% 25%, rgba(58, 107, 97, .14), transparent 8rem),
+        var(--ash);
+    }
+    .mini::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(5, 5, 5, .06), rgba(5, 5, 5, .64) 72%, rgba(5, 5, 5, .88));
+      pointer-events: none;
+    }
+    .mini::after {
+      content: "";
+      position: absolute;
+      left: .72rem;
+      right: .72rem;
+      bottom: .58rem;
+      z-index: 2;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(196, 147, 69, .86), transparent);
+      opacity: 0;
+      transform: scaleX(.72);
+      transition: opacity .28s ease, transform .28s ease;
+      pointer-events: none;
+    }
+    .mini:hover {
+      transform: translateY(-4px);
+      border-color: rgba(196, 147, 69, .52);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, .26);
+    }
+    .mini.is-active {
+      border-color: rgba(196, 147, 69, .88);
+      box-shadow: 0 0 0 1px rgba(196, 147, 69, .2), 0 24px 42px rgba(0, 0, 0, .34);
+      filter: saturate(1.06);
+    }
+    .mini.is-active::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    .mini > * {
+      position: relative;
+      z-index: 1;
+    }
+    .mini.has-image {
+      background:
+        linear-gradient(180deg, rgba(7, 7, 6, .08), rgba(7, 7, 6, .76)),
+        var(--mini-image) center / contain no-repeat,
+        #050505;
+    }
+    .mini strong {
+      color: var(--paper);
+      font-size: .98rem;
+      line-height: 1.25;
+    }
+    .mini span {
+      position: absolute;
+      top: .72rem;
+      left: .72rem;
+      display: inline-flex;
+      align-items: center;
+      min-width: 2rem;
+      padding: .16rem .48rem;
+      border: 1px solid rgba(196, 147, 69, .2);
+      border-radius: 999px;
+      background: rgba(5, 5, 5, .4);
+      color: var(--gold);
+      font-size: .76rem;
+      line-height: 1.2;
+      letter-spacing: .14em;
+    }
+    .mini p {
+      display: none;
+      margin: .28rem 0 0;
+      color: rgba(255, 243, 225, .76);
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+    .mini > div {
+      margin-top: auto;
+      padding: 1.8rem .88rem .82rem;
+    }
+    .mini.has-image > div {
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .16) 18%, rgba(0, 0, 0, .6));
+    }
+    .props {
+      background:
+        linear-gradient(180deg, #070706 0%, #11100e 48%, #070706 100%);
+    }
+    .props::after {
+      opacity: .76;
+      background-image:
+        linear-gradient(90deg, rgba(7, 7, 6, .82), rgba(7, 7, 6, .18) 50%, rgba(7, 7, 6, .86)),
+        url("assets/prop-purple-blade-board.webp"),
+        url("assets/prop-lingji-pendant-board.webp"),
+        repeating-linear-gradient(90deg, transparent 0 5.2rem, rgba(196, 147, 69, .03) 5.28rem, transparent 5.36rem),
+        repeating-linear-gradient(0deg, transparent 0 8rem, rgba(238, 228, 208, .018) 8.08rem, transparent 8.16rem);
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+      background-size: cover, min(52vw, 42rem) auto, min(42vw, 34rem) auto, 5.36rem 100%, 100% 8.16rem;
+      background-position: center, right -3vw bottom 2%, left -2vw top 10%, center, center;
+      filter: saturate(.58) contrast(1.08);
+    }
+    .prop {
+      position: relative;
+      min-height: 14rem;
+      padding: clamp(1.1rem, 1.4vw, 1.35rem);
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(34, 33, 31, .96), rgba(7, 7, 6, .98));
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease, background .28s ease;
+    }
+    button.prop {
+      width: 100%;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .prop:hover,
+    .prop:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(196, 147, 69, .55);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, .32);
+      background:
+        radial-gradient(circle at 85% 18%, rgba(196, 147, 69, .16), transparent 8rem),
+        linear-gradient(145deg, rgba(34, 33, 31, .98), rgba(7, 7, 6, .98));
+    }
+    .prop .icon {
+      width: 4rem;
+      height: 4rem;
+      margin-bottom: 1.2rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(196, 147, 69, .3);
+      background: rgba(196, 147, 69, .06);
+      color: var(--gold);
+      font-size: 1.55rem;
+    }
+    .prop h3 {
+      margin: 0 0 .35rem;
+      font-size: var(--type-card-title);
+      line-height: 1.25;
+    }
+    .prop p {
+      margin: 0;
+      color: var(--faint);
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+    .prop-action {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      margin-top: 1rem;
+      color: var(--gold);
+      font-size: .94rem;
+      letter-spacing: .14em;
+    }
+    .prop-action::after {
+      content: "";
+      width: 2.4rem;
+      height: 1px;
+      background: currentColor;
+      transform-origin: left center;
+      transition: transform .25s ease;
+    }
+    .prop:hover .prop-action::after,
+    .prop:focus-visible .prop-action::after {
+      transform: scaleX(1.35);
+    }
+    .ue-portfolio {
+      background:
+        linear-gradient(180deg, #070706 0%, #10110f 46%, #080807 100%);
+    }
+    .ue-portfolio::after {
+      opacity: .72;
+      background-image:
+        linear-gradient(115deg, rgba(7, 7, 6, .82), rgba(7, 7, 6, .18) 44%, rgba(7, 7, 6, .86)),
+        url("assets/xiugu-wide-poster.webp"),
+        repeating-linear-gradient(90deg, transparent 0 6rem, rgba(149, 185, 189, .026) 6.08rem, transparent 6.16rem),
+        repeating-linear-gradient(0deg, transparent 0 4.5rem, rgba(196, 147, 69, .018) 4.58rem, transparent 4.66rem);
+      background-repeat: no-repeat, no-repeat, repeat, repeat;
+      background-size: cover, min(68vw, 64rem) auto, 6.16rem 100%, 100% 4.66rem;
+      background-position: center, right -8vw top 5%, center, center;
+      filter: saturate(.44) contrast(1.08);
+    }
+    .ue-portfolio .section-inner {
+      width: min(100%, 1500px);
+    }
+    .ue-intro {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(28rem, 1fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: end;
+      margin-bottom: clamp(2rem, 4vw, 3.4rem);
+    }
+    .ue-intro .lead {
+      margin-top: 0;
+      max-width: 58rem;
+      font-size: clamp(1.08rem, 1.35vw, 1.22rem);
+    }
+    .ue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.25rem, 2.2vw, 2rem);
+    }
+    .ue-card {
+      position: relative;
+      min-height: 100%;
+      padding: clamp(1rem, 1.45vw, 1.35rem);
+      border: 1px solid rgba(196, 147, 69, .2);
+      background:
+        linear-gradient(150deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012)),
+        rgba(7, 7, 6, .68);
+      box-shadow: 0 1.4rem 3.4rem rgba(0, 0, 0, .26);
+    }
+    .ue-card::before {
+      content: "";
+      position: absolute;
+      inset: .7rem;
+      border: 1px solid rgba(238, 228, 208, .035);
+      pointer-events: none;
+    }
+    .ue-media {
+      position: relative;
+      margin: 0;
+      border: 1px solid rgba(196, 147, 69, .24);
+      background:
+        linear-gradient(135deg, rgba(149, 185, 189, .14), transparent 42%),
+        #050505;
+      line-height: 0;
+      overflow: hidden;
+    }
+    .ue-video-frame {
+      aspect-ratio: 4 / 3;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 2vw, 1.6rem);
+      color: rgba(238, 228, 208, .72);
+      text-align: center;
+      line-height: 1.6;
+    }
+    .ue-video-frame.has-video {
+      padding: 0;
+      cursor: zoom-in;
+    }
+    .ue-video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #050505;
+    }
+    .ue-video-frame.has-video video {
+      pointer-events: none;
+    }
+    .ue-video-frame.has-video .ue-video-placeholder {
+      display: none;
+    }
+    .ue-video-frame.has-video:focus-visible {
+      outline: 2px solid rgba(196, 147, 69, .9);
+      outline-offset: 4px;
+    }
+    .ue-video-frame::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border: 1px solid rgba(149, 185, 189, .18);
+      box-shadow: inset 0 0 2.4rem rgba(149, 185, 189, .05);
+      pointer-events: none;
+    }
+    .ue-video-frame.has-video::before {
+      inset: 0;
+      z-index: 1;
+    }
+    .ue-video-frame.has-video::after {
+      content: "点击放大";
+      position: absolute;
+      right: .85rem;
+      bottom: .85rem;
+      z-index: 2;
+      padding: .34rem .58rem;
+      border: 1px solid rgba(196, 147, 69, .34);
+      background: rgba(7, 7, 6, .72);
+      color: rgba(238, 228, 208, .84);
+      font-size: .78rem;
+      letter-spacing: .12em;
+      opacity: .78;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .ue-video-frame.has-video:hover::after,
+    .ue-video-frame.has-video:focus-visible::after {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+    .ue-video-frame strong {
+      display: block;
+      color: var(--paper);
+      font-size: clamp(1.35rem, 2vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: .08em;
+    }
+    .ue-video-frame span {
+      display: block;
+      margin-top: .45rem;
+      color: var(--gold);
+      font-size: .9rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .ue-caption {
+      padding: .72rem .85rem .8rem;
+      background: rgba(7, 7, 6, .92);
+      color: rgba(238, 228, 208, .55);
+      font-size: .82rem;
+      letter-spacing: .14em;
+      line-height: 1.5;
+    }
+    .ue-copy {
+      padding: clamp(1rem, 1.5vw, 1.35rem) .15rem .15rem;
+    }
+    .ue-copy h3 {
+      margin: 0;
+      font-size: clamp(1.55rem, 2.2vw, 2.2rem);
+      line-height: 1.16;
+    }
+    .ue-role {
+      margin: .7rem 0 .9rem;
+      color: var(--gold);
+      font-size: 1.02rem;
+      letter-spacing: .12em;
+    }
+    .ue-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.76;
+    }
+    .ue-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin-top: 1rem;
+    }
+    .ue-tags span {
+      padding: .34rem .62rem;
+      border: 1px solid rgba(149, 185, 189, .18);
+      background: rgba(149, 185, 189, .055);
+      color: rgba(238, 228, 208, .68);
+      font-size: .82rem;
+      letter-spacing: .08em;
+    }
+    .ue-member-page {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+    }
+    .ue-member-page .section-inner {
+      width: min(100%, 1500px);
+    }
+    .ue-member-layout {
+      display: grid;
+      grid-template-columns: minmax(22rem, .72fr) minmax(0, 1.28fr);
+      gap: clamp(2rem, 4vw, 4.2rem);
+      align-items: center;
+    }
+    .ue-member-page.is-reverse .ue-member-layout {
+      grid-template-columns: minmax(0, 1.28fr) minmax(22rem, .72fr);
+    }
+    .ue-member-page.is-reverse .ue-member-copy {
+      order: 2;
+    }
+    .ue-member-page.is-reverse .ue-media {
+      order: 1;
+    }
+    .ue-member-copy {
+      max-width: 42rem;
+    }
+    .ue-member-count {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      margin-bottom: .75rem;
+      color: rgba(149, 185, 189, .78);
+      font-size: .92rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .ue-member-count::after {
+      content: "";
+      width: 3.4rem;
+      height: 1px;
+      background: rgba(149, 185, 189, .42);
+    }
+    .ue-member-copy h2 {
+      margin: 0;
+      font-size: var(--type-section);
+      line-height: 1.1;
+      letter-spacing: .02em;
+      text-wrap: balance;
+    }
+    .ue-member-copy .lead {
+      max-width: 38rem;
+      margin-top: 1.15rem;
+      font-size: clamp(1.08rem, 1.35vw, 1.24rem);
+    }
+    .ue-member-media {
+      width: 100%;
+      box-shadow: 0 2rem 5rem rgba(0, 0, 0, .34);
+    }
+    .ue-member-media .ue-video-frame strong {
+      font-size: clamp(1.65rem, 3vw, 3rem);
+    }
+    .ue-member-pager {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.15rem;
+    }
+    .ue-member-pager a {
+      width: 2.35rem;
+      height: 2.35rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(149, 185, 189, .2);
+      background: rgba(255, 255, 255, .025);
+      color: rgba(238, 228, 208, .62);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      transition: color .25s ease, border-color .25s ease, background .25s ease, transform .25s ease;
+    }
+    .ue-member-pager a:hover,
+    .ue-member-pager a.is-active {
+      color: var(--gold);
+      border-color: rgba(196, 147, 69, .58);
+      background: rgba(196, 147, 69, .09);
+      transform: translateY(-1px);
+    }
+    .contact {
+      padding-bottom: 4rem;
+      border-top: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(17, 17, 15, .96), rgba(7, 7, 6, 1)),
+        linear-gradient(90deg, rgba(183, 43, 36, .08), transparent 34%, transparent 66%, rgba(58, 107, 97, .07));
+      text-align: center;
+    }
+    .contact::after {
+      opacity: .58;
+      background-image:
+        linear-gradient(180deg, rgba(7, 7, 6, .62), rgba(7, 7, 6, .12) 48%, rgba(7, 7, 6, .74)),
+        url("assets/xiugu-hero.webp"),
+        linear-gradient(180deg, transparent, rgba(238, 228, 208, .035) 48%, transparent),
+        repeating-linear-gradient(90deg, transparent 0 7rem, rgba(196, 147, 69, .022) 7.08rem, transparent 7.16rem);
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+      background-size: cover, min(68vw, 62rem) auto, cover, 7.16rem 100%;
+      background-position: center, center bottom, center, center;
+      filter: saturate(.5) contrast(1.06);
+    }
+    .contact .section-inner {
+      max-width: 1120px;
+    }
+    .contact h2 {
+      font-size: var(--type-section);
+    }
+    .contact-list {
+      list-style: none;
+      margin: 2rem 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+      text-align: left;
+    }
+    .contact-list li {
+      padding: 1.15rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+      color: var(--faint);
+    }
+    .contact-list strong {
+      display: block;
+      margin-bottom: .2rem;
+      color: var(--gold);
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      place-items: center;
+      padding: clamp(1.25rem, 3vw, 2.4rem);
+      background: rgba(7, 7, 6, .9);
+      backdrop-filter: blur(16px);
+    }
+    .modal.is-open {
+      display: grid;
+    }
+    .modal-panel {
+      position: relative;
+      width: min(1020px, calc(100vw - 4.8rem));
+      max-height: min(86vh, 800px);
+      overflow: auto;
+      border: 1px solid rgba(196, 147, 69, .35);
+      background:
+        radial-gradient(circle at 18% 0, rgba(196, 147, 69, .12), transparent 18rem),
+        linear-gradient(145deg, #1b1a18, #080807);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+    }
+    .modal-close {
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      width: 2.4rem;
+      height: 2.4rem;
+      border: 1px solid var(--line);
+      background: rgba(7, 7, 6, .55);
+      color: var(--paper);
+      cursor: pointer;
+    }
+    .video-modal {
+      z-index: 90;
+      padding: clamp(.75rem, 2vw, 1.6rem);
+      background: rgba(3, 3, 3, .94);
+    }
+    .video-modal-panel {
+      position: relative;
+      width: min(100%, 1600px);
+      height: min(100%, 92vh);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      border: 1px solid rgba(196, 147, 69, .32);
+      background: #030303;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .72);
+    }
+    .video-modal-player {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+    .video-modal-caption {
+      margin: 0;
+      padding: .78rem 3.7rem .86rem 1rem;
+      border-top: 1px solid rgba(196, 147, 69, .24);
+      color: rgba(238, 228, 208, .7);
+      font-size: .86rem;
+      letter-spacing: .1em;
+    }
+    .video-modal .modal-close {
+      z-index: 2;
+      background: rgba(7, 7, 6, .78);
+    }
+    .modal-body {
+      display: grid;
+      grid-template-columns: minmax(20rem, 1fr) minmax(0, 1.05fr);
+      align-items: start;
+      gap: clamp(1.2rem, 2.2vw, 1.8rem);
+      padding: clamp(1.35rem, 2.8vw, 2rem);
+    }
+    .modal-body.fill-portrait {
+      grid-template-columns: minmax(19rem, .95fr) minmax(0, 1.05fr);
+    }
+    .modal-media {
+      min-width: 0;
+    }
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-bottom: .85rem;
+    }
+    .modal-tab {
+      padding: .5rem .82rem;
+      border: 1px solid rgba(196, 147, 69, .2);
+      background: rgba(255, 255, 255, .025);
+      color: rgba(238, 228, 208, .66);
+      font-size: .82rem;
+      letter-spacing: .12em;
+      cursor: pointer;
+      transition: color .25s ease, border-color .25s ease, background .25s ease, transform .25s ease;
+    }
+    .modal-tab:hover,
+    .modal-tab.is-active {
+      color: var(--gold);
+      border-color: rgba(196, 147, 69, .58);
+      background: rgba(196, 147, 69, .09);
+      transform: translateY(-1px);
+    }
+    .modal-portrait {
+      position: relative;
+      align-self: start;
+      display: block;
+      width: 100%;
+      min-height: 28rem;
+      line-height: 0;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(196, 147, 69, .16), transparent 12rem),
+        linear-gradient(160deg, rgba(58, 107, 97, .2), rgba(7, 7, 6, .96));
+    }
+    .modal-portrait img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 28rem;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+    .modal-portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 7, 6, 0), rgba(7, 7, 6, .28));
+      pointer-events: none;
+      z-index: 2;
+    }
+    .modal-portrait span {
+      position: relative;
+      z-index: 3;
+      color: rgba(238, 228, 208, .14);
+      font-size: 10rem;
+      line-height: 1;
+    }
+    .modal-portrait.has-image span {
+      display: none;
+    }
+    .modal-portrait.is-portrait {
+      aspect-ratio: 4 / 5;
+      width: min(100%, 21.2rem);
+      height: min(50vh, 26.5rem);
+      min-height: 0;
+      max-height: min(50vh, 26.5rem);
+      margin: 0 auto;
+    }
+    .modal-portrait.is-portrait img {
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+    .modal-body.fill-portrait .modal-portrait {
+      align-self: start;
+      width: 100%;
+    }
+    .modal-body.fill-portrait .modal-portrait img {
+      height: 100%;
+      object-fit: contain;
+    }
+    .modal-body.fill-portrait .modal-portrait.is-portrait img {
+      object-fit: contain;
+    }
+    .modal-body.fill-portrait .modal-portrait.is-turnaround img,
+    .modal-body.fill-portrait .modal-portrait.is-scene img {
+      object-fit: contain;
+    }
+    .modal-portrait.is-turnaround,
+    .modal-portrait.is-scene {
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      background: #080908;
+    }
+    .modal-portrait.is-turnaround img,
+    .modal-portrait.is-scene img {
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+    .modal-portrait.is-turnaround {
+      background: #f7f7f5;
+    }
+    .modal-portrait.is-turnaround::after,
+    .modal-portrait.is-scene::after {
+      display: none;
+    }
+    .modal h3 {
+      margin: 0;
+      font-size: clamp(1.7rem, 2.6vw, 2.45rem);
+      line-height: 1.12;
+    }
+    .modal .modal-role {
+      margin: .65rem 0 1.35rem;
+      color: var(--gold);
+      letter-spacing: .12em;
+    }
+    .modal-fate {
+      margin: 0 0 1.1rem;
+      padding: .82rem 1rem;
+      border-left: 2px solid rgba(196, 147, 69, .68);
+      background: rgba(196, 147, 69, .055);
+      color: rgba(238, 228, 208, .88);
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      font-size: clamp(1.05rem, 1.35vw, 1.28rem);
+      line-height: 1.62;
+    }
+    .modal p {
+      color: var(--muted);
+      font-size: var(--type-body);
+      line-height: 1.78;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .8rem;
+      margin-top: 1.5rem;
+    }
+    .meta-grid div {
+      min-height: 5.6rem;
+      padding: .9rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+    }
+    .meta-grid strong {
+      display: block;
+      margin-bottom: .35rem;
+      color: var(--gold);
+      font-size: .82rem;
+    }
+    .modal-inline-reference {
+      display: none;
+      margin-top: 1rem;
+      width: min(92%, 30rem);
+      border: 1px solid rgba(196, 147, 69, .28);
+      background: #f7f7f5;
+      line-height: 0;
+      overflow: hidden;
+    }
+    .modal-inline-reference.has-item {
+      display: block;
+    }
+    .modal-inline-reference img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .modal-reference {
+      display: none;
+      padding: 0 clamp(1.2rem, 4vw, 2.2rem) clamp(1.2rem, 4vw, 2.2rem);
+      border-top: 1px solid rgba(196, 147, 69, .16);
+    }
+    .modal-reference.has-items {
+      display: block;
+    }
+    .modal-reference h4 {
+      margin: 1.2rem 0 .9rem;
+      color: var(--gold);
+      font-size: .82rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .modal-panel.is-linyue-profile {
+      width: min(1280px, calc(100vw - 4.8rem));
+      max-height: min(88vh, 840px);
+    }
+    .modal-panel.is-linyue-profile .modal-body {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-bottom: clamp(1rem, 2.4vw, 1.5rem);
+    }
+    .modal-panel.is-linyue-profile .modal-media {
+      display: none;
+    }
+    .modal-panel.is-linyue-profile .modal-copy {
+      padding-right: clamp(2.2rem, 5vw, 4.4rem);
+    }
+    .modal-panel.is-linyue-profile #modalDesc {
+      max-width: 80rem;
+      font-size: 1.12rem;
+      line-height: 1.9;
+    }
+    .modal-panel.is-linyue-profile .meta-grid {
+      max-width: 80rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .modal-panel.is-linyue-profile .modal-reference {
+      padding-top: clamp(.5rem, 1.4vw, 1rem);
+      border-top: 1px solid rgba(196, 147, 69, .2);
+    }
+    .modal-panel.is-linyue-profile .modal-reference h4 {
+      margin-top: 0;
+      margin-bottom: .85rem;
+      font-size: 1rem;
+      letter-spacing: .18em;
+    }
+    .modal-panel.is-linyue-profile .reference-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.8rem, 1.2vw, 1.05rem);
+    }
+    .modal-panel.is-linyue-profile .reference-card {
+      border-color: rgba(196, 147, 69, .42);
+      background: #f7f7f5;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .22);
+    }
+    .modal-panel.is-linyue-profile .reference-card img {
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #f7f7f5;
+    }
+    .modal-panel.is-linyue-profile .reference-card figcaption {
+      padding: .55rem .75rem;
+      color: rgba(238, 228, 208, .76);
+      font-size: .86rem;
+      letter-spacing: .08em;
+    }
+    .reference-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      gap: .9rem;
+    }
+    .reference-card {
+      margin: 0;
+      border: 1px solid rgba(196, 147, 69, .28);
+      background: #f7f7f5;
+      line-height: 0;
+    }
+    .reference-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .reference-card figcaption {
+      padding: .55rem .7rem;
+      background: rgba(7, 7, 6, .96);
+      color: var(--faint);
+      font-size: .74rem;
+      line-height: 1.4;
+    }
+    .prop-modal-panel {
+      width: min(1280px, calc(100vw - 4.8rem));
+      max-height: min(88vh, 840px);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(196, 147, 69, .16), transparent 20rem),
+        linear-gradient(145deg, #1a1916, #080807);
+    }
+    .prop-modal-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(21rem, .68fr);
+      align-items: center;
+      gap: clamp(1.2rem, 2.2vw, 2rem);
+      padding: clamp(1.25rem, 2.6vw, 2rem);
+    }
+    .prop-board {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid rgba(196, 147, 69, .36);
+      background: #efe2c7;
+      box-shadow: inset 0 0 0 1px rgba(7, 7, 6, .16);
+      line-height: 0;
+    }
+    .prop-board img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: min(68vh, 720px);
+      object-fit: contain;
+    }
+    .prop-board figcaption {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      padding: .42rem .7rem;
+      border: 1px solid rgba(196, 147, 69, .34);
+      background: rgba(7, 7, 6, .78);
+      color: rgba(238, 228, 208, .78);
+      font-size: .88rem;
+      line-height: 1.3;
+      letter-spacing: .1em;
+    }
+    .prop-board-title {
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      padding: .38rem .75rem;
+      border: 1px solid rgba(196, 147, 69, .28);
+      background: rgba(245, 235, 216, .78);
+      color: #241a0e;
+      font-size: .86rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .prop-copy {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.2rem, 2vw, 1.8rem);
+      border: 1px solid rgba(196, 147, 69, .22);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .018)),
+        rgba(7, 7, 6, .42);
+    }
+    .prop-copy h3 {
+      margin: 0;
+      color: var(--paper);
+      font-size: clamp(2rem, 2.6vw, 3rem);
+      line-height: 1.12;
+    }
+    .prop-copy .prop-mark {
+      width: 4.4rem;
+      height: 4.4rem;
+      margin-bottom: 1rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(196, 147, 69, .28);
+      background: rgba(196, 147, 69, .08);
+      color: var(--gold);
+      font-size: 1.7rem;
+    }
+    .prop-modal-lead {
+      margin: 1rem 0 1.35rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.85;
+    }
+    .prop-spec-grid {
+      display: grid;
+      gap: .8rem;
+    }
+    .prop-spec {
+      padding: .9rem 1rem;
+      border-left: 2px solid rgba(196, 147, 69, .64);
+      background: rgba(255, 255, 255, .035);
+    }
+    .prop-spec strong {
+      display: block;
+      margin-bottom: .28rem;
+      color: var(--gold);
+      font-size: .94rem;
+      letter-spacing: .14em;
+    }
+    .prop-spec span {
+      color: rgba(238, 228, 208, .76);
+      font-size: 1.02rem;
+      line-height: 1.68;
+    }
+    .prop-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin: .25rem 0 1.1rem;
+    }
+    .prop-tags span {
+      padding: .34rem .62rem;
+      border: 1px solid rgba(196, 147, 69, .2);
+      background: rgba(255, 255, 255, .03);
+      color: rgba(238, 228, 208, .7);
+      font-size: .84rem;
+      letter-spacing: .08em;
+    }
+    .prop-modal-note {
+      margin: 1.15rem 0 0;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(196, 147, 69, .18);
+      color: var(--faint);
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .blade-cursor,
+    .blade-trail {
+      position: fixed;
+      z-index: 70;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .blade-cursor {
+      width: 2.2rem;
+      height: 2.2rem;
+      border: 1px solid rgba(149, 185, 189, .42);
+      border-radius: 999px;
+      box-shadow: 0 0 16px rgba(149, 185, 189, .42);
+      transform: translate(-50%, -50%);
+    }
+    .blade-trail {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(149, 185, 189, .82), transparent);
+      transform-origin: left center;
+      animation: bladeFade .48s ease-out forwards;
+    }
+    @keyframes bladeFade {
+      from {
+        opacity: .85;
+        transform: scaleX(1);
+      }
+      to {
+        opacity: 0;
+        transform: scaleX(1.25);
+      }
+    }
+    @media (min-width: 900px) and (max-height: 1120px) {
+      :root {
+        --type-section: clamp(1.85rem, 2.35vw, 2.65rem);
+        --type-feature: clamp(1.34rem, 1.85vw, 1.9rem);
+        --type-card-title: 1.14rem;
+        --type-body: 1rem;
+        --type-small: .86rem;
+      }
+      .site-nav {
+        gap: 1rem;
+        padding-top: 1.15rem;
+        padding-bottom: 1.15rem;
+      }
+      .brand-mark {
+        font-size: 1.68rem;
+      }
+      .site-nav ul {
+        gap: .42rem;
+      }
+      .site-nav ul a {
+        min-height: 2.5rem;
+        padding-top: .5rem;
+        padding-bottom: .5rem;
+      }
+      .nav-note {
+        display: none;
+      }
+      .section {
+        padding-top: clamp(1.75rem, 3vh, 2.2rem);
+        padding-bottom: clamp(1.75rem, 3vh, 2.2rem);
+      }
+      .section-bridge {
+        min-height: 100vh;
+        padding-top: 3.4rem;
+        padding-bottom: 3.4rem;
+      }
+      .section-bridge p {
+        font-size: clamp(1.18rem, 2vw, 1.65rem);
+        line-height: 1.68;
+      }
+      .section-head {
+        grid-template-columns: minmax(0, .78fr) minmax(24rem, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 1.05rem;
+      }
+      .section-head .lead,
+      .section .lead {
+        font-size: .98rem;
+        line-height: 1.58;
+      }
+      .section .eyebrow,
+      .eyebrow {
+        margin-bottom: .45rem;
+        font-size: .82rem;
+        letter-spacing: .2em;
+      }
+      .divider {
+        width: 5rem;
+        margin: .65rem 0;
+      }
+      .hero {
+        min-height: 100vh;
+        padding-bottom: 2rem;
+      }
+      .hero-content {
+        width: min(590px, 100%);
+        padding: 1rem 0 1rem 1.05rem;
+      }
+      .hero-title {
+        font-size: clamp(2.05rem, 3.8vw, 3.45rem);
+      }
+      .hero-kicker {
+        margin-top: .85rem;
+        font-size: .92rem;
+      }
+      .hero-copy {
+        margin: .75rem 0 1rem;
+        font-size: .95rem;
+        line-height: 1.62;
+      }
+      .hero-actions {
+        gap: .6rem;
+      }
+      .btn {
+        min-width: 9.6rem;
+        min-height: 2.65rem;
+        padding: .62rem .95rem;
+        font-size: .9rem;
+      }
+      .promo {
+        padding-top: 1.1rem;
+        padding-bottom: 1.1rem;
+      }
+      .promo .section-inner {
+        width: min(100%, 1380px);
+      }
+      .promo-stage {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .promo-heading h2 {
+        font-size: clamp(1.95rem, 3vw, 2.75rem);
+      }
+      .promo-layout {
+        grid-template-columns: repeat(2, minmax(0, min(40vw, 410px)));
+        justify-content: center;
+        gap: .8rem;
+      }
+      .promo-media,
+      .promo-art {
+        max-width: 410px;
+        padding: .35rem;
+      }
+      .promo-caption {
+        margin-top: .32rem;
+        font-size: .72rem;
+      }
+      .merch-head {
+        margin-bottom: 1rem;
+      }
+      .merch-standee-grid {
+        gap: .7rem;
+      }
+      .merch-standee {
+        padding: .42rem;
+      }
+      .merch-standee figcaption {
+        margin-top: .38rem;
+        font-size: .76rem;
+      }
+      .merch-accessories {
+        margin-top: .9rem;
+        gap: .65rem;
+      }
+      .merch-accessory {
+        padding: .42rem;
+      }
+      .merch-accessory-copy {
+        padding: .62rem .28rem .18rem;
+      }
+      .merch-accessory p {
+        font-size: .82rem;
+        line-height: 1.5;
+      }
+      .intro.section {
+        padding-top: 1.8rem;
+        padding-bottom: 1.8rem;
+      }
+      .intro .section-inner {
+        width: min(100%, 1360px);
+      }
+      .intro .split {
+        grid-template-columns: minmax(0, 1.24fr) minmax(18rem, .76fr);
+        gap: 1.25rem;
+        align-items: center;
+      }
+      .intro h2 {
+        font-size: clamp(1.58rem, 2.05vw, 2.18rem);
+        max-width: none;
+        white-space: nowrap;
+      }
+      .intro .lead {
+        max-width: none;
+        font-size: .94rem;
+        line-height: 1.56;
+      }
+      .intro .lead + .lead {
+        margin-top: .55rem;
+      }
+      .world-anchors {
+        gap: .5rem;
+        margin-top: .75rem;
+      }
+      .world-anchor {
+        min-height: 6rem;
+        padding: .65rem;
+      }
+      .world-anchor strong {
+        font-size: .82rem;
+      }
+      .world-anchor span {
+        margin-top: .32rem;
+        font-size: .78rem;
+        line-height: 1.42;
+      }
+      .intro .divider {
+        margin: .55rem 0 .75rem;
+      }
+      .visual-panel {
+        padding: .3rem;
+      }
+      .visual-panel img {
+        max-height: 50vh;
+        object-fit: contain;
+      }
+      .visual-caption {
+        padding: .45rem .2rem 0;
+        font-size: .7rem;
+      }
+      .visual-caption strong {
+        font-size: .9rem;
+      }
+      .story .section-inner {
+        width: min(100%, 1320px);
+      }
+      .story .lead {
+        max-width: 62rem;
+        line-height: 1.5;
+      }
+      .story-carousel {
+        margin-top: .55rem;
+      }
+      .story-timeline {
+        width: min(100%, 1200px);
+        margin: .55rem auto .15rem;
+        padding: .25rem 0 .35rem;
+        gap: .32rem;
+      }
+      .story-timeline::before {
+        top: 1.38rem;
+      }
+      .story-step {
+        min-height: 3.6rem;
+        padding: .5rem .42rem;
+      }
+      .story-step span {
+        margin-bottom: .16rem;
+        font-size: .66rem;
+      }
+      .story-step strong {
+        font-size: .88rem;
+      }
+      .story-step small {
+        display: none;
+      }
+      .story-carousel-shell {
+        gap: .55rem;
+      }
+      .carousel-control {
+        width: 2.35rem;
+        height: 2.35rem;
+        font-size: 1.15rem;
+      }
+      .story-track {
+        gap: .75rem;
+        scroll-padding: 0 18vw;
+        padding: .5rem 18vw .6rem;
+      }
+      .story .chapter {
+        flex-basis: min(45vw, 820px);
+        grid-template-rows: auto minmax(4.6rem, auto);
+        border-radius: 6px;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, .26);
+        transform: scale(.95);
+      }
+      .story .chapter.is-active {
+        transform: scale(1.02);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, .36);
+      }
+      .story .chapter.is-active:hover {
+        transform: translateY(-2px) scale(1.02);
+      }
+      .story .chapter::before {
+        inset: .55rem .65rem auto auto;
+        font-size: 3rem;
+      }
+      .story .chapter::after {
+        height: 42%;
+      }
+      .story .chapter-text {
+        left: auto;
+        right: auto;
+        bottom: auto;
+        padding: .62rem .86rem;
+      }
+      .story .chapter small {
+        font-size: .78rem;
+      }
+      .story .chapter h3 {
+        margin-top: .22rem;
+        font-size: clamp(1.32rem, 1.8vw, 1.85rem);
+      }
+      .chapter-narration {
+        margin-top: .28rem;
+        font-size: .78rem;
+        line-height: 1.32;
+      }
+      .cards {
+        gap: .72rem;
+      }
+      .card {
+        padding: .72rem;
+      }
+      .portrait {
+        aspect-ratio: 16 / 7;
+      }
+      .card h3 {
+        margin: .52rem 0 .1rem;
+        font-size: 1.14rem;
+      }
+      .card .role {
+        margin-bottom: .42rem;
+        font-size: .92rem;
+        line-height: 1.32;
+      }
+      .card .more {
+        margin-top: .42rem;
+        font-size: .82rem;
+      }
+      .gallery .section-inner {
+        width: min(100%, 1260px);
+      }
+      .scene-feature {
+        width: min(100%, 980px);
+        margin-bottom: .78rem;
+        display: block;
+      }
+      .scene-feature img {
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        height: auto;
+      }
+      .scene-feature-content {
+        position: static;
+        width: 100%;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: .78rem;
+        padding: .78rem .9rem .82rem;
+        border-left: 0;
+        border-top: 1px solid rgba(196, 147, 69, .18);
+        line-height: 1.5;
+      }
+      .scene-feature-content::before {
+        margin-bottom: .35rem;
+        font-size: .68rem;
+      }
+      .scene-feature h3 {
+        margin-bottom: .18rem;
+        font-size: 1.34rem;
+      }
+      .scene-feature p {
+        max-width: 58ch;
+        font-size: .84rem;
+        line-height: 1.45;
+      }
+      .scene-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: .45rem;
+      }
+      .mini {
+        padding: 0;
+        aspect-ratio: 16 / 9;
+      }
+      .mini span {
+        display: none;
+      }
+      .mini strong {
+        font-size: .78rem;
+        line-height: 1.18;
+      }
+      .mini > div {
+        padding: .9rem .45rem .46rem;
+      }
+      .mini p {
+        display: none;
+      }
+      .prop-grid {
+        gap: .72rem;
+      }
+      .prop {
+        min-height: 8.5rem;
+        padding: .78rem;
+      }
+      .prop .icon {
+        width: 2.6rem;
+        height: 2.6rem;
+        margin-bottom: .5rem;
+        font-size: 1.1rem;
+      }
+      .prop h3 {
+        margin-bottom: .22rem;
+        font-size: 1.08rem;
+      }
+      .prop p {
+        font-size: .86rem;
+        line-height: 1.42;
+      }
+      .prop-action {
+        margin-top: .48rem;
+        font-size: .78rem;
+      }
+      .modal-fate {
+        padding: .62rem .78rem;
+        font-size: .95rem;
+        line-height: 1.48;
+      }
+      .prop-modal-panel {
+        width: min(1180px, calc(100vw - 2rem));
+        max-height: calc(100vh - 1.6rem);
+        overflow: hidden;
+      }
+      .prop-modal-layout {
+        grid-template-columns: minmax(0, 1.34fr) minmax(20rem, .66fr);
+        gap: .8rem;
+        align-items: stretch;
+        padding: .75rem;
+      }
+      .prop-board {
+        display: grid;
+        align-items: center;
+      }
+      .prop-board img {
+        max-height: calc(100vh - 3.2rem);
+      }
+      .prop-board-title,
+      .prop-board figcaption {
+        font-size: .66rem;
+        padding: .24rem .46rem;
+      }
+      .prop-board-title {
+        left: .65rem;
+        top: .65rem;
+      }
+      .prop-board figcaption {
+        left: .65rem;
+        bottom: .65rem;
+      }
+      .prop-copy {
+        min-height: 0;
+        justify-content: start;
+        padding: .75rem;
+      }
+      .prop-copy .prop-mark {
+        width: 2.6rem;
+        height: 2.6rem;
+        margin-bottom: .45rem;
+        font-size: 1.08rem;
+      }
+      .prop-copy .eyebrow {
+        margin-bottom: .28rem;
+        font-size: .68rem;
+      }
+      .prop-copy h3 {
+        font-size: clamp(1.22rem, 1.65vw, 1.58rem);
+      }
+      .prop-modal-lead {
+        margin: .46rem 0 .55rem;
+        font-size: .84rem;
+        line-height: 1.45;
+      }
+      .prop-tags {
+        gap: .32rem;
+        margin: .1rem 0 .55rem;
+      }
+      .prop-tags span {
+        padding: .18rem .36rem;
+        font-size: .66rem;
+      }
+      .prop-spec-grid {
+        gap: .42rem;
+      }
+      .prop-spec {
+        padding: .46rem .58rem;
+      }
+      .prop-spec strong {
+        margin-bottom: .15rem;
+        font-size: .68rem;
+      }
+      .prop-spec span {
+        font-size: .78rem;
+        line-height: 1.36;
+      }
+      .prop-modal-note {
+        margin-top: .48rem;
+        padding-top: .45rem;
+        font-size: .76rem;
+        line-height: 1.36;
+      }
+      .contact .lead {
+        max-width: 62rem;
+        line-height: 1.55;
+      }
+      .stats {
+        grid-template-columns: repeat(4, 1fr);
+        gap: .72rem;
+        margin-top: 1rem;
+      }
+      .stat {
+        min-height: 5rem;
+        padding: .7rem;
+      }
+      .stat strong {
+        font-size: 1.35rem;
+      }
+      .stat span {
+        font-size: .74rem;
+        line-height: 1.45;
+      }
+      .contact {
+        padding-bottom: 2rem;
+      }
+      .contact-list {
+        margin-top: 1rem;
+        gap: .72rem;
+      }
+      .contact-list li {
+        padding: .85rem;
+        font-size: .9rem;
+        line-height: 1.5;
+      }
+    }
+    @media (max-width: 1060px) {
+      .split {
+        grid-template-columns: 1fr;
+      }
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .card,
+      .cards [data-character] {
+        grid-column: span 1;
+      }
+      .cards .card:last-child {
+        width: 100%;
+        justify-self: center;
+      }
+      .promo-stage {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .promo-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .story-carousel-shell {
+        grid-template-columns: 1fr;
+      }
+      .carousel-control {
+        display: none;
+      }
+      .story-track {
+        scroll-padding: 0 8vw;
+        padding-left: 8vw;
+        padding-right: 8vw;
+      }
+      .story .chapter {
+        flex-basis: min(78vw, 42rem);
+      }
+      .modal-panel.is-linyue-profile .reference-grid {
+        grid-template-columns: 1fr;
+      }
+      .scene-grid,
+      .prop-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .merch-head {
+        grid-template-columns: 1fr;
+      }
+      .merch-standee-grid,
+      .merch-accessories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .card {
+        min-height: auto;
+      }
+    }
+    @media (max-width: 760px) {
+      .site-nav {
+        display: none;
+      }
+      .mobile-nav {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 30;
+        display:        flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .8rem 1rem;
+        border-bottom: 1px solid var(--line);
+        background: rgba(15, 15, 14, .9);
+        backdrop-filter: blur(18px);
+      }
+      .mobile-nav .serif {
+        color: var(--gold);
+        letter-spacing: .16em;
+      }
+      .mobile-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: .85rem;
+        color: rgba(238, 228, 208, .72);
+        font-size: .84rem;
+      }
+      .sound-toggle {
+        right: .8rem;
+        bottom: .8rem;
+        min-width: auto;
+        padding: .55rem .65rem;
+      }
+      .sound-toggle .sound-label {
+        display: none;
+      }
+      main {
+        margin-left: 0;
+      }
+      .section-bridge {
+        margin-left: 0;
+        min-height: 100svh;
+        padding: 4rem 1.25rem;
+      }
+      .section-bridge-inner {
+        width: min(100%, 32rem);
+      }
+      .section-bridge p {
+        font-size: clamp(1.26rem, 6vw, 1.68rem);
+        line-height: 1.72;
+        letter-spacing: .045em;
+      }
+      .hero {
+        min-height: 100svh;
+        padding-top: 5rem;
+        padding-bottom: 2.2rem;
+      }
+      .hero::before {
+        background:
+          linear-gradient(0deg, rgba(7, 7, 6, .9), rgba(7, 7, 6, .18) 48%, rgba(7, 7, 6, .46)),
+          linear-gradient(90deg, rgba(7, 7, 6, .52), transparent 62%);
+      }
+      .hero-video {
+        object-position: 42% center;
+      }
+      .hero-strip,
+      .blade-cursor {
+        display: none;
+      }
+      .hero-kicker {
+        letter-spacing: .18em;
+      }
+      .hero-content {
+        width: min(330px, 100%);
+        padding-left: .85rem;
+      }
+      .hero-title {
+        font-size: clamp(1.8rem, 10vw, 2.9rem);
+      }
+      h2 {
+        font-size: clamp(1.75rem, 8vw, 2.45rem);
+        line-height: 1.18;
+        letter-spacing: .03em;
+      }
+      .intro h2 {
+        font-size: clamp(1.75rem, 8vw, 2.45rem);
+        letter-spacing: .015em;
+        white-space: normal;
+      }
+      .hero-copy {
+        font-size: .9rem;
+      }
+      .section {
+        padding: 5rem 1rem;
+      }
+      .promo-layout {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .promo-stage {
+        grid-template-columns: 1fr;
+      }
+      .promo-heading {
+        text-align: left;
+      }
+      .promo-media,
+      .promo-art {
+        width: min(100%, 22rem);
+      }
+      .merch-standee-grid,
+      .merch-accessories {
+        grid-template-columns: 1fr;
+      }
+      .merch-standee {
+        width: min(100%, 23rem);
+        justify-self: center;
+      }
+      .merch-standee figcaption {
+        font-size: .8rem;
+      }
+      .promo-copy {
+        max-width: none;
+        text-align: center;
+      }
+      .promo-copy h2 {
+        font-size: clamp(1.75rem, 8vw, 2.45rem);
+      }
+      .promo-copy .lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .visual-caption {
+        display: block;
+      }
+      .visual-caption strong {
+        display: block;
+        margin-top: .3rem;
+      }
+      .section-head {
+        display: block;
+      }
+      .section-head .lead {
+        margin-top: 1rem;
+      }
+      .stats,
+      .scene-grid,
+      .prop-grid,
+      .contact-list,
+      .meta-grid,
+      .reference-grid,
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .story-carousel {
+        margin-top: 2rem;
+      }
+      .story-track {
+        gap: .9rem;
+        padding-left: 7vw;
+        padding-right: 7vw;
+        padding-bottom: .8rem;
+      }
+      .story .chapter {
+        flex-basis: 86vw;
+      }
+      .ue-intro {
+        display: block;
+        margin-bottom: 1.6rem;
+      }
+      .ue-member-page {
+        min-height: auto;
+      }
+      .ue-member-copy h2 {
+        font-size: clamp(1.8rem, 7.8vw, 2.5rem);
+      }
+      .ue-grid {
+        gap: 1rem;
+      }
+      .ue-card {
+        padding: .85rem;
+      }
+      .ue-video-frame strong {
+        font-size: clamp(1.22rem, 6vw, 1.72rem);
+      }
+      .ue-copy {
+        padding-top: .9rem;
+      }
+      .ue-copy h3 {
+        font-size: clamp(1.35rem, 7vw, 1.85rem);
+      }
+      .ue-role,
+      .ue-copy p {
+        font-size: .96rem;
+      }
+      .scene-feature {
+        grid-template-columns: 1fr;
+      }
+      .scene-feature-content {
+        grid-template-columns: 1fr;
+        gap: .45rem;
+        border-left: 0;
+        border-top: 1px solid rgba(196, 147, 69, .16);
+      }
+      .scene-feature-content > div {
+        grid-template-columns: 1fr;
+        gap: .35rem;
+      }
+      .intro .split > div {
+        display: block;
+      }
+      .intro .lead {
+        margin-top: 1rem;
+      }
+      .world-anchors {
+        grid-template-columns: 1fr;
+      }
+      .modal-body,
+      .prop-modal-layout {
+        grid-template-columns: 1fr;
+      }
+      .modal-panel.is-linyue-profile .modal-copy {
+        padding-right: 0;
+      }
+      .prop-modal-panel {
+        width: min(100%, calc(100vw - 1.2rem));
+      }
+      .prop-board img {
+        max-height: none;
+      }
+      .prop-copy {
+        padding: 1.1rem;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+      .blade-cursor,
+      .blade-trail,
+      body::after {
+        display: none !important;
+      }
+    }
+    @media (max-width: 1180px) {
+      .ue-intro {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 1.2rem;
+      }
+      .ue-intro .lead {
+        max-width: 72rem;
+      }
+      .ue-grid {
+        grid-template-columns: 1fr;
+      }
+      .ue-member-layout,
+      .ue-member-page.is-reverse .ue-member-layout {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+      }
+      .ue-member-page.is-reverse .ue-member-copy,
+      .ue-member-page.is-reverse .ue-media {
+        order: initial;
+      }
+      .ue-member-copy {
+        max-width: 62rem;
+      }
+    }
+    @media (min-width: 900px) and (max-height: 820px) {
+      .prop-modal {
+        padding: .7rem;
+      }
+      .prop-modal-panel {
+        width: min(1180px, calc(100vw - 1.4rem));
+        max-height: calc(100vh - 1.4rem);
+        overflow: hidden;
+      }
+      .prop-modal-layout {
+        grid-template-columns: minmax(0, 1.38fr) minmax(18rem, .62fr);
+        gap: .7rem;
+        align-items: stretch;
+        padding: .68rem;
+      }
+      .prop-board {
+        display: grid;
+        align-items: center;
+      }
+      .prop-board img {
+        max-height: calc(100vh - 3rem);
+      }
+      .prop-copy {
+        min-height: 0;
+        justify-content: start;
+        padding: .68rem;
+      }
+      .prop-copy .prop-mark {
+        display: none;
+      }
+      .prop-copy .eyebrow {
+        margin-bottom: .24rem;
+        font-size: .66rem;
+      }
+      .prop-copy h3 {
+        font-size: 1.22rem;
+      }
+      .prop-modal-lead {
+        margin: .38rem 0 .46rem;
+        font-size: .78rem;
+        line-height: 1.36;
+      }
+      .prop-tags {
+        gap: .28rem;
+        margin: .05rem 0 .46rem;
+      }
+      .prop-tags span {
+        padding: .16rem .32rem;
+        font-size: .62rem;
+      }
+      .prop-spec-grid {
+        gap: .34rem;
+      }
+      .prop-spec {
+        padding: .38rem .48rem;
+        border-left-width: 1px;
+      }
+      .prop-spec strong {
+        margin-bottom: .1rem;
+        font-size: .64rem;
+      }
+      .prop-spec span {
+        font-size: .72rem;
+        line-height: 1.28;
+      }
+      .prop-modal-note {
+        margin-top: .38rem;
+        padding-top: .36rem;
+        font-size: .7rem;
+        line-height: 1.28;
+      }
+      .prop-board-title,
+      .prop-board figcaption {
+        font-size: .62rem;
+        padding: .2rem .4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#world">跳到作品集正文</a>
+  <nav class="site-nav" aria-label="作品集主导航">
+    <a class="brand-mark serif" href="#top" aria-label="返回作品集首页">锈骨</a>
+    <ul>
+      <li><a href="#top">项目首页</a></li>
+      <li><a href="#world">世界观设定</a></li>
+      <li><a href="#story">九幕完整剧本</a></li>
+      <li><a href="#characters">全角色档案</a></li>
+      <li><a href="#scenes">场景美术</a></li>
+      <li><a href="#props">武器道具资产</a></li>
+      <li><a href="#promo">宣传海报</a></li>
+      <li><a href="#merch">周边衍生</a></li>
+      <li><a href="#ue-portfolio">UE视频作品集</a></li>
+    </ul>
+    <span class="nav-note">剑骨可断 侠心不锈</span>
+  </nav>
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <a class="serif" href="#top">锈骨 · AI短剧作品集</a>
+    <div class="mobile-links">
+      <a href="#world">世界观</a>
+      <a href="#characters">人物</a>
+      <a href="#props">资产</a>
+      <a href="#promo">海报</a>
+      <a href="#merch">周边</a>
+      <a href="#ue-portfolio">UE视频</a>
+    </div>
+  </nav>
+  <div class="blade-cursor" id="bladeCursor" aria-hidden="true"></div>
+  <div id="trailLayer" aria-hidden="true"></div>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="音效已静音">
+    <span class="sound-icon" id="soundToggleIcon">∅</span>
+    <span class="sound-label" id="soundToggleLabel">静音</span>
+  </button>
+  <main id="top">
+    <!-- 作品集首屏 -->
+    <section class="hero section" aria-label="项目封面">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/xiugu-wide-poster.webp" aria-hidden="true">
+        <source src="assets/xiugu-hero-loop.mp4" type="video/mp4">
+      </video>
+      <div class="hero-content reveal is-visible">
+        <p class="eyebrow">AI原创短片《锈骨》作品集</p>
+        <h1 class="hero-title serif">锈骨</h1>
+        <p class="hero-kicker">剑断了能重铸，骨断了能接，心若蒙尘，才是真的输了。</p>
+        <p class="hero-copy">
+          雨夜之后，道场坠毁，少年断臂。三年后，他从废墟里重新接上一条机械臂，也接回快要生锈的侠心。
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#entry">进入锈骨世界</a>
+        </div>
+      </div>
+      <div class="hero-strip" aria-hidden="true">
+        <span>RUST AND BONE · AI Short Film Portfolio</span>
+        <span>剧本｜角色｜场景｜道具｜成片分镜</span>
+      </div>
+    </section>
+
+    <aside id="entry" class="section-bridge reveal" aria-label="章节过渡">
+      <div class="section-bridge-inner">
+        <span>00</span>
+        <p>雨还没有停。云端的道场沉入黑暗，而第一道裂痕，正从灵脉深处慢慢亮起。</p>
+      </div>
+    </aside>
+
+    <!-- Part1 世界观板块 -->
+    <section id="world" class="section intro">
+      <div class="section-inner split reveal">
+        <figure class="visual-panel">
+          <img src="assets/xiugu-world-panel.webp" alt="云海之上的灵脉悬浮道场概念图">
+          <figcaption class="visual-caption">
+            <span>Concept Art · World Setting</span>
+            <strong class="serif">灵脉悬浮道场</strong>
+          </figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">Part 01 · 项目世界观基底</p>
+          <h2 class="serif">灵脉古武 × 废土机械</h2>
+          <div class="divider"></div>
+          <p class="lead">
+            这是一个灵脉仍在流动、机械已经学会屠戮的东方世界。古武不是退场的旧法，废土也不是冰冷的背景，它们同时压在林越的断臂、残剑和每一次呼吸里。
+          </p>
+          <div class="world-anchors" aria-label="世界观核心概念">
+            <div class="world-anchor"><strong>灵脉</strong><span>山川深处的能量血流，撑起道场、心法与旧时代的秩序。</span></div>
+            <div class="world-anchor"><strong>机械</strong><span>没有情感的入侵者，只识别矿脉与生命体，把修行世界撕开裂口。</span></div>
+            <div class="world-anchor"><strong>锈骨</strong><span>断掉的不只是手臂，还有信念；重铸的也不只是武器，而是人心。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="section-bridge reveal" aria-label="章节过渡">
+      <div class="section-bridge-inner">
+        <span>02</span>
+        <p>一个人不会无缘无故把自己关进沉默。沿着火光往回走，你会看见他失去完整的那一夜。</p>
+      </div>
+    </aside>
+
+    <!-- Part2 九幕完整剧本 -->
+    <section id="story" class="section story">
+      <div class="section-inner reveal">
+        <p class="eyebrow">Part 02 · 完整九幕剧本框架</p>
+        <h2 class="serif">完整叙事节奏线</h2>
+        <div class="divider"></div>
+        <p class="lead">篝火旁的一句提问，把林越拖回三年前。现实与回忆交错推进，从屠戮、沉沦、觉醒、苦修到终战释怀，让观众顺着火光一步步靠近他的伤口。</p>
+        <div class="story-timeline" data-story-timeline aria-label="九幕剧情时间轴"></div>
+        <div class="story-carousel" data-story-carousel>
+          <div class="story-carousel-shell">
+            <button class="carousel-control" type="button" data-carousel-prev aria-label="上一幕">‹</button>
+            <div class="story-viewport">
+              <div class="story-track">
+          <article class="chapter has-visual" data-mark="壹">
+            <figure class="chapter-visual">
+              <img src="assets/story-fire-rescue.webp" alt="林越在废墟中救下小禾">
+            </figure>
+            <div class="chapter-text">
+              <small>第一幕｜烬阳残村</small>
+              <h3 class="serif">火海救孤</h3>
+              <p class="chapter-narration">火烧尽了村庄，也留下了第一个需要守护的人。</p>
+            </div>
+          </article>
+          <article class="chapter has-visual" data-mark="贰">
+            <figure class="chapter-visual">
+              <img src="assets/story-chapter-02.webp" alt="林越在篝火旁沉思的剧情画面">
+            </figure>
+            <div class="chapter-text">
+              <small>第二幕｜荒篝暮野</small>
+              <h3 class="serif">篝火启忆</h3>
+              <p class="chapter-narration">小禾问起断臂时，林越终于听见自己逃避了三年的声音。</p>
+            </div>
+          </article>
+          <article class="chapter has-visual" data-mark="叁">
+            <figure class="chapter-visual">
+              <img src="assets/story-chapter-03.webp" alt="机械兽与众人对峙的场景画面">
+            </figure>
+            <div class="chapter-text">
+              <small>第三幕｜云崖灵场</small>
+              <h3 class="serif">师门罹难</h3>
+              <p class="chapter-narration">云端道场坠落那夜，少年第一次明白何为失去全部。</p>
+            </div>
+          </article>
+          <article class="chapter has-visual" data-mark="肆">
+            <figure class="chapter-visual">
+              <img src="assets/story-chapter-04.webp" alt="林越在雾林中行走的剧情画面">
+            </figure>
+            <div class="chapter-text">
+              <small>第四幕｜雾林荒径</small>
+              <h3 class="serif">荒林沉沦</h3>
+              <p class="chapter-narration">他活了下来，却把自己丢在雾里，任仇恨和酒气一起发锈。</p>
+            </div>
+          </article>
+          <article class="chapter has-visual" data-mark="伍">
+            <figure class="chapter-visual">
+              <img src="assets/story-chapter-05.webp" alt="林越接驳机械臂的剧情画面">
+            </figure>
+            <div class="chapter-text">
+              <small>第五幕｜幽湖废站</small>
+              <h3 class="serif">残臂新生</h3>
+              <p class="chapter-narration">他没有等来救援，只等来一条残破却仍能回应灵脉的机械臂。</p>
+            </div>
+          </article>
+          <article class="chapter has-visual" data-mark="陆">
+            <figure class="chapter-visual">
+              <img src="assets/story-chapter-06.webp" alt="林越持剑修炼的剧情画面">
+            </figure>
+            <div class="chapter-text">
+              <small>第六幕｜灵岩练域</small>
+              <h3 class="serif">灵脉淬锋</h3>
+              <p class="chapter-narration">残剑一次次断裂，又一次次亮起，像他不肯熄灭的心。</p>
+            </div>
+          </article>
+          <article class="chapter has-visual" data-mark="柒">
+            <figure class="chapter-visual">
+              <img src="assets/story-chapter-07.webp" alt="林越与机械兽终战的剧情画面">
+            </figure>
+            <div class="chapter-text">
+              <small>第七幕｜雨沼佛墟</small>
+              <h3 class="serif">佛前终战</h3>
+              <p class="chapter-narration">暴雨落在残佛脸上，也落在他终于不再逃避的眼睛里。</p>
+            </div>
+          </article>
+          <article class="chapter has-visual" data-mark="捌">
+            <figure class="chapter-visual">
+              <img src="assets/story-chapter-08.webp" alt="林越破晓释怀的剧情画面">
+            </figure>
+            <div class="chapter-text">
+              <small>第八幕｜晓光佛坪</small>
+              <h3 class="serif">晓光释憾</h3>
+              <p class="chapter-narration">复仇结束后，他才真正看见师门留下的不是恨，而是守护。</p>
+            </div>
+          </article>
+          <article class="chapter has-visual" data-mark="玖">
+            <figure class="chapter-visual">
+              <img src="assets/story-chapter-09.webp" alt="小禾在篝火旁依偎林越的剧情画面">
+            </figure>
+            <div class="chapter-text">
+              <small>第九幕｜荒篝暮野</small>
+              <h3 class="serif">焰畔明心</h3>
+              <p class="chapter-narration">火光照着小禾，也照着一条终于重新接上的侠路。</p>
+            </div>
+          </article>
+              </div>
+            </div>
+            <button class="carousel-control" type="button" data-carousel-next aria-label="下一幕">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="section-bridge reveal" aria-label="章节过渡">
+      <div class="section-bridge-inner">
+        <span>03</span>
+        <p>断臂只是伤口的形状。真正改变他的，是那些离开的人、留下的人，和仍在等他回头的人。</p>
+      </div>
+    </aside>
+
+    <!-- Part3 角色档案 -->
+    <section id="characters" class="section characters">
+      <div class="section-inner reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Part 03 · 核心角色设定档案</p>
+            <h2 class="serif">角色设定</h2>
+          </div>
+          <p class="lead">这里不是角色清单，而是一组被灾难推到命运边缘的人。悬停看见他们的轮廓，点开进入完整档案。</p>
+        </div>
+        <div class="cards">
+          <button class="card" type="button" data-character="linyue">
+            <div class="portrait portrait-scene"><img src="assets/portrait-linyue-scene.webp" alt="林越灵脉觉醒剧情画面"></div>
+            <h3 class="serif">林越</h3>
+            <p class="role">男主｜锈骨侠道践行者</p>
+            <span class="more">展开完整人设</span>
+          </button>
+          <button class="card" type="button" data-character="suqingyuan">
+            <div class="portrait portrait-scene"><img src="assets/portrait-suqingyuan-scene.webp" alt="苏清鸢持弓剧情画面"></div>
+            <h3 class="serif">苏清鸢</h3>
+            <p class="role">师姐｜白月光精神符号</p>
+            <span class="more">展开完整人设</span>
+          </button>
+          <button class="card" type="button" data-character="xiaohe">
+            <div class="portrait"><img src="assets/portrait-xiaohe-full-new.webp" alt="小禾全身角色图"></div>
+            <h3 class="serif">小禾</h3>
+            <p class="role">孤女｜新生与守护符号</p>
+            <span class="more">展开完整人设</span>
+          </button>
+          <button class="card" type="button" data-character="xuanqing">
+            <div class="portrait portrait-scene"><img src="assets/portrait-xuanqing-scene.webp" alt="玄清掌门剧情画面"></div>
+            <h3 class="serif">玄清</h3>
+            <p class="role">掌门｜侠道体系开创宗师</p>
+            <span class="more">展开完整人设</span>
+          </button>
+          <button class="card" type="button" data-character="mechbeast">
+            <div class="portrait portrait-scene"><img src="assets/portrait-mechbeast-scene.webp" alt="六足机械兽雨夜剧情画面"></div>
+            <h3 class="serif">六足机械兽</h3>
+            <p class="role">反派｜秩序破坏杀戮兵器</p>
+            <span class="more">展开完整设定</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="section-bridge reveal" aria-label="章节过渡">
+      <div class="section-bridge-inner">
+        <span>04</span>
+        <p>名字会被记住，伤口会被藏起。可风、雨、废墟和火光，会替他们说出未说完的话。</p>
+      </div>
+    </aside>
+
+    <!-- Part4 场景美术资产 -->
+    <section id="scenes" class="section gallery">
+      <div class="section-inner reveal">
+        <p class="eyebrow">Part 04 · 九大核心场景美术设定</p>
+        <h2 class="serif">场景视觉体系</h2>
+        <div class="divider"></div>
+        <figure class="scene-feature" aria-live="polite">
+          <img id="sceneFeatureImage" src="assets/scene-rain-buddha-battle-new.webp" alt="雨沼佛墟终战主场景">
+          <figcaption class="scene-feature-content">
+            <div>
+              <h3 class="serif" id="sceneFeatureTitle">雨沼佛墟 · 终战主场景</h3>
+              <p id="sceneFeatureDesc">雨水敲在残佛脸上，像一场迟来的审判。沼泽吞没断裂灵脉，机械兽的低鸣从废塔深处逼近。</p>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="scene-grid">
+          <article class="mini has-image" tabindex="0" role="button" aria-pressed="false" style="--mini-image: url('assets/scene-jinyang-village.webp')" data-scene-image="assets/scene-jinyang-village.webp" data-scene-title="烬阳残村" data-scene-desc="灰烬仍在梁木上发烫，风一吹，废墟里像有人低声咳嗽。"><span class="serif">烬</span><div><strong>烬阳残村</strong><p>灰烬仍在梁木上发烫。</p></div></article>
+          <article class="mini has-image" tabindex="0" role="button" aria-pressed="false" style="--mini-image: url('assets/scene-campfire-wilds.webp')" data-scene-image="assets/scene-campfire-wilds.webp" data-scene-title="荒篝暮野" data-scene-desc="火光很小，却照出了林越不敢回头的三年。"><span class="serif">篝</span><div><strong>荒篝暮野</strong><p>火光很小，夜色很重。</p></div></article>
+          <article class="mini has-image" tabindex="0" role="button" aria-pressed="false" style="--mini-image: url('assets/scene-cloud-cliff-field.webp')" data-scene-image="assets/scene-cloud-cliff-field.webp" data-scene-title="云崖灵场" data-scene-desc="曾经悬在云端的道场，如今只剩风穿过断柱的声音。"><span class="serif">崖</span><div><strong>云崖灵场</strong><p>风穿过断柱与残旗。</p></div></article>
+          <article class="mini has-image" tabindex="0" role="button" aria-pressed="false" style="--mini-image: url('assets/scene-mist-forest.webp')" data-scene-image="assets/scene-mist-forest.webp" data-scene-title="雾林荒径" data-scene-desc="雾把路吞掉，也把林越的名字和过去一并吞掉。"><span class="serif">雾</span><div><strong>雾林荒径</strong><p>雾把路和名字吞掉。</p></div></article>
+          <article class="mini has-image" tabindex="0" role="button" aria-pressed="false" style="--mini-image: url('assets/scene-hidden-lake-cave.webp')" data-scene-image="assets/scene-hidden-lake-cave.webp" data-scene-title="幽湖废站" data-scene-desc="湖水下方亮着旧时代的冷光，机械臂第一次回应他的脉搏。"><span class="serif">洞</span><div><strong>幽湖废站</strong><p>冷光回应残臂的脉搏。</p></div></article>
+          <article class="mini has-image" tabindex="0" role="button" aria-pressed="false" style="--mini-image: url('assets/scene-lingmai-base.webp')" data-scene-image="assets/scene-lingmai-base.webp" data-scene-title="灵脉基地" data-scene-desc="破碎设备重新亮起，像废墟里慢慢恢复的一次呼吸。"><span class="serif">站</span><div><strong>灵脉基地</strong><p>废墟重新开始呼吸。</p></div></article>
+          <article class="mini has-image" tabindex="0" role="button" aria-pressed="false" style="--mini-image: url('assets/scene-spirit-rock-domain.webp')" data-scene-image="assets/scene-spirit-rock-domain.webp" data-scene-title="灵岩练域" data-scene-desc="地下岩壁回荡着断剑撞击声，每一次回声都比上一声更稳。"><span class="serif">岩</span><div><strong>灵岩练域</strong><p>断剑回声越来越稳。</p></div></article>
+          <article class="mini has-image is-active" tabindex="0" role="button" aria-pressed="true" style="--mini-image: url('assets/scene-rain-buddha-battle-new.webp')" data-scene-image="assets/scene-rain-buddha-battle-new.webp" data-scene-title="雨沼佛墟 · 终战主场景" data-scene-desc="雨水敲在残佛脸上，像一场迟来的审判。沼泽吞没断裂灵脉，机械兽的低鸣从废塔深处逼近。"><span class="serif">佛战</span><div><strong>雨沼佛墟</strong><p>雨声压住机械低鸣。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="section-bridge reveal" aria-label="章节过渡">
+      <div class="section-bridge-inner">
+        <span>05</span>
+        <p>当脚步离开废墟，故事仍留在掌心。那些信物与兵器，像余烬一样，握久了还会发烫。</p>
+      </div>
+    </aside>
+
+    <!-- Part5 武器道具美术资产 -->
+    <section id="props" class="section props">
+      <div class="section-inner reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Part 05 · 全套武器道具美术资产</p>
+            <h2 class="serif">武器道具设定</h2>
+          </div>
+          <p class="lead">这些器物不是装饰品。它们有的被人攥到发旧，有的在雨夜折断，有的替角色保管着没有说出口的执念。</p>
+        </div>
+        <div class="prop-grid">
+          <button class="prop prop-trigger" type="button" data-prop-modal data-prop-key="lingji" aria-haspopup="dialog" aria-controls="propModal"><div class="icon serif">佩</div><h3 class="serif">灵玑玉齿轮吊坠</h3><p>苏清鸢留下的信物，冷白玉里藏着林越不敢回看的旧日温度。</p><span class="prop-action">开启遗物档案</span></button>
+          <button class="prop prop-trigger" type="button" data-prop-modal data-prop-key="xuanlong" aria-haspopup="dialog" aria-controls="propModal"><div class="icon serif">龙</div><h3 class="serif">玄龙古剑</h3><p>掌门佩剑。它见过道场最高的云，也见过坠毁前最后的火光。</p><span class="prop-action">开启遗物档案</span></button>
+          <button class="prop prop-trigger" type="button" data-prop-modal data-prop-key="silverbow" aria-haspopup="dialog" aria-controls="propModal"><div class="icon serif">弓</div><h3 class="serif">缠枝银纹弓</h3><p>柔和的弧线曾挡在机械兽前方，银纹里还留着师姐的决绝。</p><span class="prop-action">开启遗物档案</span></button>
+          <button class="prop prop-trigger" type="button" data-prop-modal data-prop-key="spiritball" aria-haspopup="dialog" aria-controls="propModal"><div class="icon serif">球</div><h3 class="serif">灵纹枢能铁球</h3><p>少年时代的练习法器，悬在掌心时，林越还不知道失去会来得那么快。</p><span class="prop-action">开启遗物档案</span></button>
+          <button class="prop prop-trigger" type="button" data-prop-modal data-prop-key="purpleblade" aria-haspopup="dialog" aria-controls="propModal"><div class="icon serif">刀</div><h3 class="serif">紫莲断水刀</h3><p>断臂后的主战兵器，深紫刀身像压住不说的怒意。</p><span class="prop-action">开启遗物档案</span></button>
+          <article class="prop"><div class="icon serif">臂</div><h3 class="serif">灵脉机械义肢</h3><p>不是替代品，而是林越重新接回世界的方式。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="section-bridge reveal" aria-label="章节过渡">
+      <div class="section-bridge-inner">
+        <span>06</span>
+        <p>所有碎片终于合拢：伤口、雨夜、残剑和未冷的余烬，凝成观众第一眼看见的《锈骨》。</p>
+      </div>
+    </aside>
+
+    <!-- 短剧宣传海报 -->
+    <section id="promo" class="section promo" aria-label="宣传海报">
+      <div class="section-inner promo-stage reveal">
+        <div class="promo-heading">
+          <p class="eyebrow">Part 06 · 短剧宣传海报视觉</p>
+          <h2 class="serif">宣传海报</h2>
+          <div class="divider"></div>
+        </div>
+        <div class="promo-layout">
+          <figure class="promo-media">
+            <img src="assets/xiugu-drama-poster.webp" alt="AI原创短剧《锈骨》宣传海报">
+            <figcaption class="promo-caption">宣传海报</figcaption>
+          </figure>
+          <figure class="promo-art">
+            <img src="assets/xiugu-title-design.webp" alt="AI原创短剧《锈骨》宣传海报">
+            <figcaption class="promo-caption">宣传海报</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 项目周边衍生 -->
+    <section id="merch" class="section merch" aria-label="项目周边衍生">
+      <div class="section-inner reveal">
+        <div class="section-head merch-head">
+          <div>
+            <p class="eyebrow">Part 07 · 项目周边衍生</p>
+            <h2 class="serif">锈骨周边</h2>
+            <div class="divider"></div>
+          </div>
+        </div>
+        <h3 class="serif merch-category-title">角色立牌</h3>
+        <div class="merch-standee-grid">
+          <figure class="merch-standee">
+            <img src="assets/merch-standee-xiaohe.webp" alt="林越像素风角色立牌周边">
+            <figcaption>林越立牌 <span>Standee 01</span></figcaption>
+          </figure>
+          <figure class="merch-standee">
+            <img src="assets/merch-standee-linyue.webp" alt="林越像素风角色立牌周边">
+            <figcaption>林越立牌 <span>Standee 02</span></figcaption>
+          </figure>
+          <figure class="merch-standee">
+            <img src="assets/merch-standee-suqingyuan.webp" alt="苏清鸢像素风角色立牌周边">
+            <figcaption>苏清鸢立牌 <span>Standee 03</span></figcaption>
+          </figure>
+          <figure class="merch-standee">
+            <img src="assets/merch-standee-xuanqing.webp" alt="玄清像素风角色立牌周边">
+            <figcaption>玄清立牌 <span>Standee 04</span></figcaption>
+          </figure>
+        </div>
+        <h3 class="serif merch-category-title">武器挂件</h3>
+        <div class="merch-accessories" aria-label="挂件周边展示">
+          <article class="merch-accessory">
+            <img src="assets/merch-charm-purple-blade.webp" alt="紫莲断水刀挂件周边">
+            <div class="merch-accessory-copy">
+              <strong>紫莲断水刀挂件</strong>
+              <p>以林越后期主战兵器为核心，突出紫色刀身与莲纹护手的视觉记忆点。</p>
+            </div>
+          </article>
+          <article class="merch-accessory">
+            <img src="assets/merch-charm-xuanlong-sword.webp" alt="玄龙古剑挂件周边">
+            <div class="merch-accessory-copy">
+              <strong>玄龙古剑挂件</strong>
+              <p>黑金剑鞘与古剑比例形成收藏感，延续玄清掌门的宗门气质。</p>
+            </div>
+          </article>
+          <article class="merch-accessory">
+            <img src="assets/merch-charm-lingji-pendant.webp" alt="灵玑玉齿轮吊坠挂件周边">
+            <div class="merch-accessory-copy">
+              <strong>灵玑玉齿轮挂件</strong>
+              <p>半月玉、黄铜齿轮与蓝色流苏组合，保留《锈骨》的灵脉机械符号。</p>
+            </div>
+          </article>
+          <article class="merch-accessory">
+            <img src="assets/merch-charm-silver-bow.webp" alt="缠枝银纹弓挂件周边">
+            <div class="merch-accessory-copy">
+              <strong>缠枝银纹弓挂件</strong>
+              <p>以银色缠枝结构和玉色握柄强化苏清鸢相关武器的清冷质感。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="section-bridge reveal" aria-label="章节过渡">
+      <div class="section-bridge-inner">
+        <span>08</span>
+        <p>从海报到周边，角色一步步变成可以收藏的物件；再往后，画面就进入 UE 影像里的空间、调度与光。</p>
+      </div>
+    </aside>
+
+    <!-- UE视频作品集：成员一 -->
+    <section id="ue-portfolio" class="section ue-portfolio ue-member-page">
+      <div class="section-inner reveal ue-member-layout">
+        <div class="ue-member-copy">
+          <p class="eyebrow">Unreal Engine Showreel</p>
+          <span class="ue-member-count">01 / 04</span>
+          <h2 class="serif">方馨悦 UE 作品</h2>
+          <p class="ue-role">个人独立 UE 影像作品</p>
+          <p class="lead">这一页展示方馨悦的独立 UE 视频作品。作品围绕实时渲染中的场景营造、光影变化与镜头节奏展开，呈现出清晰的空间叙事和个人化的视觉表达。</p>
+          <nav class="ue-member-pager" aria-label="UE成员页面导航">
+            <a class="is-active" href="#ue-portfolio">01</a>
+            <a href="#ue-member-02">02</a>
+            <a href="#ue-member-03">03</a>
+            <a href="#ue-member-04">04</a>
+          </nav>
+        </div>
+        <figure class="ue-media ue-member-media">
+          <div class="ue-video-frame has-video" role="button" tabindex="0" aria-label="放大播放方馨悦 UE 视频" data-video-open data-video-src="assets/member-01-ue.mp4" data-video-title="方馨悦 UE Video 01">
+            <video muted preload="metadata" playsinline>
+              <source src="assets/member-01-ue.mp4" type="video/mp4">
+            </video>
+            <div class="ue-video-placeholder">
+              <strong class="serif">方馨悦</strong>
+              <span>UE Video 01</span>
+            </div>
+          </div>
+          <figcaption class="ue-caption">方馨悦 UE 影像展示</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- UE视频作品集：成员二 -->
+    <section id="ue-member-02" class="section ue-portfolio ue-member-page is-reverse">
+      <div class="section-inner reveal ue-member-layout">
+        <div class="ue-member-copy">
+          <p class="eyebrow">Unreal Engine Showreel</p>
+          <span class="ue-member-count">02 / 04</span>
+          <h2 class="serif">方笛语 UE 作品</h2>
+          <p class="ue-role">个人独立 UE 影像作品</p>
+          <p class="lead">这一页展示方笛语的独立 UE 视频作品《天玺》。作品以实时渲染构建沉浸式镜头空间，通过场景氛围、光影层次与镜头节奏呈现个人创作表达。</p>
+          <nav class="ue-member-pager" aria-label="UE成员页面导航">
+            <a href="#ue-portfolio">01</a>
+            <a class="is-active" href="#ue-member-02">02</a>
+            <a href="#ue-member-03">03</a>
+            <a href="#ue-member-04">04</a>
+          </nav>
+        </div>
+        <figure class="ue-media ue-member-media">
+          <div class="ue-video-frame has-video" role="button" tabindex="0" aria-label="放大播放方笛语 UE 视频" data-video-open data-video-src="assets/member-02-fangdiyu-ue.mp4" data-video-title="方笛语 UE Video 02">
+            <video muted preload="metadata" playsinline>
+              <source src="assets/member-02-fangdiyu-ue.mp4" type="video/mp4">
+            </video>
+            <div class="ue-video-placeholder">
+              <strong class="serif">方笛语</strong>
+              <span>UE Video 02</span>
+            </div>
+          </div>
+          <figcaption class="ue-caption">方笛语《天玺》UE 影像展示</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- UE视频作品集：成员三 -->
+    <section id="ue-member-03" class="section ue-portfolio ue-member-page">
+      <div class="section-inner reveal ue-member-layout">
+        <div class="ue-member-copy">
+          <p class="eyebrow">Unreal Engine Showreel</p>
+          <span class="ue-member-count">03 / 04</span>
+          <h2 class="serif">王一硕 UE 作品</h2>
+          <p class="ue-role">个人独立 UE 影像作品</p>
+          <p class="lead">这一页展示王一硕的独立 UE 视频作品《山谷》。作品以自然场景为核心，通过空间层次、环境氛围与镜头推进呈现山谷中的光影变化和沉浸感。</p>
+          <nav class="ue-member-pager" aria-label="UE成员页面导航">
+            <a href="#ue-portfolio">01</a>
+            <a href="#ue-member-02">02</a>
+            <a class="is-active" href="#ue-member-03">03</a>
+            <a href="#ue-member-04">04</a>
+          </nav>
+        </div>
+        <figure class="ue-media ue-member-media">
+          <div class="ue-video-frame has-video" role="button" tabindex="0" aria-label="放大播放王一硕 UE 视频" data-video-open data-video-src="assets/member-03-wangyishuo-ue.mp4" data-video-title="王一硕 UE Video 03">
+            <video muted preload="metadata" playsinline>
+              <source src="assets/member-03-wangyishuo-ue.mp4" type="video/mp4">
+            </video>
+            <div class="ue-video-placeholder">
+              <strong class="serif">王一硕</strong>
+              <span>UE Video 03</span>
+            </div>
+          </div>
+          <figcaption class="ue-caption">王一硕《山谷》UE 影像展示</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- UE视频作品集：成员四 -->
+    <section id="ue-member-04" class="section ue-portfolio ue-member-page is-reverse">
+      <div class="section-inner reveal ue-member-layout">
+        <div class="ue-member-copy">
+          <p class="eyebrow">Unreal Engine Showreel</p>
+          <span class="ue-member-count">04 / 04</span>
+          <h2 class="serif">李政涛 UE 作品</h2>
+          <p class="ue-role">个人独立 UE 影像作品</p>
+          <p class="lead">这一页展示李政涛的独立 UE 视频作品。作品聚焦实时引擎中的镜头编排、最终渲染与画面节奏，把场景气氛和影像完成度作为主要展示重点。</p>
+          <nav class="ue-member-pager" aria-label="UE成员页面导航">
+            <a href="#ue-portfolio">01</a>
+            <a href="#ue-member-02">02</a>
+            <a href="#ue-member-03">03</a>
+            <a class="is-active" href="#ue-member-04">04</a>
+          </nav>
+        </div>
+        <figure class="ue-media ue-member-media">
+          <div class="ue-video-frame has-video" role="button" tabindex="0" aria-label="放大播放李政涛 UE 视频" data-video-open data-video-src="assets/member-04-lizhengtao-ue.mp4" data-video-title="李政涛 UE Video 04">
+            <video muted preload="metadata" playsinline>
+              <source src="assets/member-04-lizhengtao-ue.mp4" type="video/mp4">
+            </video>
+            <div class="ue-video-placeholder">
+              <strong class="serif">李政涛</strong>
+              <span>UE Video 04</span>
+            </div>
+          </div>
+          <figcaption class="ue-caption">李政涛 UE 影像展示</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 作品集页脚 -->
+    <footer class="section contact">
+      <div class="section-inner reveal">
+        <p class="eyebrow">Creative Portfolio</p>
+        <h2 class="serif">锈骨 · UE视频作品集</h2>
+        <p class="lead">剑骨可断，侠心不锈。页面从 AI 短片《锈骨》的完整设定，延展到 UE 实时影像作品展示，形成故事、视觉资产与视频创作的完整作品集。</p>
+        <ul class="contact-list">
+          <li><strong>《锈骨》板块</strong>世界观｜剧本｜角色｜场景｜道具</li>
+          <li><strong>UE视频板块</strong>四位成员独立作品展示｜一人一页｜4:3 视频呈现</li>
+          <li><strong>作品集结构</strong>叙事设定在前，实时影像在后，观看路径更完整</li>
+        </ul>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 人物详情弹窗 -->
+  <div class="modal" id="characterModal" role="dialog" aria-modal="true" aria-labelledby="modalName" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" id="modalClose" aria-label="关闭人物详情">×</button>
+      <div class="modal-body">
+        <div class="modal-media">
+          <div class="modal-tabs" id="modalTabs" aria-label="角色图片切换"></div>
+          <div class="modal-portrait" id="modalPortrait">
+            <img id="modalImage" src="assets/portrait-linyue-stages.webp" alt="林越角色图">
+            <span class="serif" id="modalMark">越</span>
+          </div>
+        </div>
+        <div class="modal-copy">
+          <p class="eyebrow">人物档案 · 命运记录</p>
+          <h3 class="serif" id="modalName">林越</h3>
+          <p class="modal-role" id="modalRole">断臂剑客 · 灵脉道场遗徒</p>
+          <p class="modal-fate" id="modalFate">断臂之后，他把自己重新铸成武器。</p>
+          <p id="modalDesc"></p>
+          <div class="meta-grid">
+            <div><strong>专属兵器</strong><span id="modalWeapon"></span></div>
+            <div><strong>核心武学</strong><span id="modalSkill"></span></div>
+          </div>
+          <div class="modal-inline-reference" id="modalInlineReference">
+            <img id="modalInlineReferenceImage" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="modal-reference" id="modalReference">
+        <h4>角色三视图参考</h4>
+        <div class="reference-grid" id="modalReferenceGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 道具设定弹窗 -->
+  <div class="modal prop-modal" id="propModal" role="dialog" aria-modal="true" aria-labelledby="propModalTitle" aria-hidden="true">
+    <div class="modal-panel prop-modal-panel">
+      <button class="modal-close" type="button" id="propModalClose" aria-label="关闭道具设定">×</button>
+      <div class="prop-modal-layout">
+        <figure class="prop-board">
+          <div class="prop-board-title" id="propBoardTitle">武器设计</div>
+          <img id="propModalImage" src="assets/prop-lingji-pendant-board.webp" alt="玉齿轮吊坠道具设计设定板">
+          <figcaption id="propBoardCaption">PROP DESIGN BOARD</figcaption>
+        </figure>
+        <aside class="prop-copy">
+          <div class="prop-mark serif" id="propModalMark">佩</div>
+          <p class="eyebrow" id="propModalEyebrow">核心信物 · 道具设定</p>
+          <h3 class="serif" id="propModalTitle">灵玑玉齿轮吊坠</h3>
+          <p class="prop-modal-lead" id="propModalLead">玉石的温润与黄铜齿轮的精密结构并置，形成“东方灵脉”与“机械废土”的视觉交汇。它不是单纯装饰，而是苏清鸢留给林越的精神锚点。</p>
+          <div class="prop-tags" id="propModalTags">
+            <span>半月白玉</span>
+            <span>黄铜齿轮</span>
+            <span>蓝色流苏</span>
+            <span>灵纹云雕</span>
+          </div>
+          <div class="prop-spec-grid">
+            <div class="prop-spec"><strong id="propSpecAKey">视觉关键词</strong><span id="propSpecAValue">半月白玉、黄铜齿轮、蓝色流苏、灵纹云雕</span></div>
+            <div class="prop-spec"><strong id="propSpecBKey">叙事功能</strong><span id="propSpecBValue">贯穿师门回忆、沉沦自责与断臂觉醒，是人物情感线的关键符号。</span></div>
+            <div class="prop-spec"><strong id="propSpecCKey">材质关系</strong><span id="propSpecCValue">冷白玉石承载温柔记忆，外露齿轮暗示灵脉科技与命运转动。</span></div>
+          </div>
+          <p class="prop-modal-note" id="propModalNote">下方信息保留结构、材质与比例说明，方便从故事意义继续追溯到完整美术设定。</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- UE视频全屏播放 -->
+  <div class="modal video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" aria-hidden="true">
+    <div class="video-modal-panel">
+      <button class="modal-close" type="button" id="videoModalClose" aria-label="关闭视频播放">×</button>
+      <video class="video-modal-player" id="videoModalPlayer" controls playsinline>
+        <source id="videoModalSource" type="video/mp4">
+      </video>
+      <p class="video-modal-caption serif" id="videoModalTitle">方馨悦 UE Video 01</p>
+    </div>
+  </div>
+
+  <script>
+    // 导航高亮
+    const links = [...document.querySelectorAll('.site-nav a[href^="#"]')];
+    const revealItems = [...document.querySelectorAll('.reveal')];
+    const modal = document.getElementById('characterModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalPanel = modal.querySelector('.modal-panel');
+    const modalBody = document.querySelector('.modal-body');
+    const modalPortrait = document.getElementById('modalPortrait');
+    const modalImage = document.getElementById('modalImage');
+    const modalTabs = document.getElementById('modalTabs');
+    const modalInlineReference = document.getElementById('modalInlineReference');
+    const modalInlineReferenceImage = document.getElementById('modalInlineReferenceImage');
+    const modalReference = document.getElementById('modalReference');
+    const modalReferenceGrid = document.getElementById('modalReferenceGrid');
+    const characterCards = [...document.querySelectorAll('[data-character]')];
+    const propModal = document.getElementById('propModal');
+    const propModalClose = document.getElementById('propModalClose');
+    const propModalTriggers = [...document.querySelectorAll('[data-prop-modal]')];
+    const videoModal = document.getElementById('videoModal');
+    const videoModalClose = document.getElementById('videoModalClose');
+    const videoModalPlayer = document.getElementById('videoModalPlayer');
+    const videoModalSource = document.getElementById('videoModalSource');
+    const videoModalTitle = document.getElementById('videoModalTitle');
+    const videoTriggers = [...document.querySelectorAll('[data-video-open]')];
+    const propModalImage = document.getElementById('propModalImage');
+    const propModalMark = document.getElementById('propModalMark');
+    const propModalEyebrow = document.getElementById('propModalEyebrow');
+    const propModalTitle = document.getElementById('propModalTitle');
+    const propModalLead = document.getElementById('propModalLead');
+    const propModalNote = document.getElementById('propModalNote');
+    const propBoardTitle = document.getElementById('propBoardTitle');
+    const propBoardCaption = document.getElementById('propBoardCaption');
+    const propModalTags = document.getElementById('propModalTags');
+    const propSpecAKey = document.getElementById('propSpecAKey');
+    const propSpecAValue = document.getElementById('propSpecAValue');
+    const propSpecBKey = document.getElementById('propSpecBKey');
+    const propSpecBValue = document.getElementById('propSpecBValue');
+    const propSpecCKey = document.getElementById('propSpecCKey');
+    const propSpecCValue = document.getElementById('propSpecCValue');
+    let lastFocusedCard = null;
+    let lastFocusedProp = null;
+    let lastFocusedVideo = null;
+    const propData = {
+      lingji: {
+        mark: '佩',
+        eyebrow: '核心信物 · 道具设定',
+        title: '灵玑玉齿轮吊坠',
+        image: 'assets/prop-lingji-pendant-board.webp',
+        boardTitle: '玉齿轮吊坠设计',
+        boardCaption: 'PROP DESIGN BOARD',
+        lead: '玉石的温润与黄铜齿轮的精密结构并置，形成“东方灵脉”与“机械废土”的视觉交汇。它不是单纯装饰，而是苏清鸢留给林越的精神锚点。',
+        tags: ['半月白玉', '黄铜齿轮', '蓝色流苏', '灵纹云雕'],
+        specs: [
+          ['视觉关键词', '半月白玉、黄铜齿轮、蓝色流苏、灵纹云雕'],
+          ['叙事功能', '贯穿师门回忆、沉沦自责与断臂觉醒，是人物情感线的关键符号。'],
+          ['材质关系', '冷白玉石承载温柔记忆，外露齿轮暗示灵脉科技与命运转动。']
+        ],
+        note: '下方信息保留结构、材质与比例说明，方便从故事意义继续追溯到完整美术设定。'
+      },
+      xuanlong: {
+        mark: '龙',
+        eyebrow: '宗门佩剑 · 武器设定',
+        title: '玄龙古剑',
+        image: 'assets/prop-xuanlong-sword-board.webp',
+        boardTitle: '武器设计',
+        boardCaption: 'WEAPON DESIGN BOARD',
+        lead: '鎏金龙首、黑檀剑鞘与冷银剑身形成强烈材质对照，外观庄严沉稳，代表灵脉道场的正统侠道传承。',
+        tags: ['鎏金龙首', '黑檀剑鞘', '冷银剑身', '宗门正统'],
+        specs: [
+          ['视觉关键词', '龙纹鎏金、黑檀木、冷银刃、古法兵器比例'],
+          ['叙事功能', '玄清随身佩剑，既是宗门权威象征，也是护道者身份标记。'],
+          ['材质关系', '黑金对比强化沉稳感，银刃突出克制、锋利与传承重量。']
+        ],
+        note: '下方信息保留结构、材质与比例说明，方便从掌门遗物继续追溯到完整武器设定。'
+      },
+      silverbow: {
+        mark: '弓',
+        eyebrow: '师姐主战兵器 · 武器设定',
+        title: '缠枝银纹弓',
+        image: 'assets/prop-silver-bow-board.webp',
+        boardTitle: '武器设计',
+        boardCaption: 'WEAPON DESIGN BOARD',
+        lead: '银质缠枝弧线与细节花纹让器物兼具柔美与锋锐，既符合苏清鸢的气质，也保留灵脉道场兵器的庄重感。',
+        tags: ['银质缠枝', '细纹花饰', '柔中藏锋', '古雅弓体'],
+        specs: [
+          ['视觉关键词', '银色雕花、缠枝纹理、修长弓臂、克制锋芒'],
+          ['叙事功能', '苏清鸢正面迎战机械兽的主兵器，承载牺牲与守护。'],
+          ['材质关系', '银纹与浅金边饰提升圣洁感，弓臂曲线呼应人物温柔外壳。']
+        ],
+        note: '下方信息保留弓体结构、材质与比例说明，方便从人物命运继续追溯到完整武器设定。'
+      },
+      spiritball: {
+        mark: '球',
+        eyebrow: '入门法器 · 兵器设定',
+        title: '灵纹枢能铁球',
+        image: 'assets/prop-spirit-ball-board.webp',
+        boardTitle: '器物设计',
+        boardCaption: 'DEVICE DESIGN BOARD',
+        lead: '圆球式灵纹法器以机械外壳包裹能量核心，视觉上更像可悬浮的“灵能装置”，适合少年的试炼与成长阶段。',
+        tags: ['灵能核心', '机械外壳', '悬浮攻防', '入门法器'],
+        specs: [
+          ['视觉关键词', '蓝色能量、金属球体、机械环带、可悬浮结构'],
+          ['叙事功能', '林越少年阶段的陪伴型法器，代表无忧时光与师门训练。'],
+          ['材质关系', '冷硬外壳包裹内置灵核，形成守护与爆发并存的气质。']
+        ],
+        note: '下方信息保留机械结构、能量核心与材质说明，方便从少年记忆继续追溯到完整器物设定。'
+      },
+      purpleblade: {
+        mark: '刀',
+        eyebrow: '断臂觉醒后 · 主战兵器',
+        title: '紫莲断水刀',
+        image: 'assets/prop-purple-blade-board.webp',
+        boardTitle: '武器设计',
+        boardCaption: 'WEAPON DESIGN BOARD',
+        lead: '深紫大马士革刀身配合黑色鞘具与古莲护手，整体更冷、更重，和林越后期压抑克制的气质一致。',
+        tags: ['紫色刀身', '古莲护手', '黑色鞘具', '大马士革钢'],
+        specs: [
+          ['视觉关键词', '深紫刀刃、莲花装饰、黑色皮革、冷冽锋线'],
+          ['叙事功能', '断臂后重铸的主战兵器，代表蜕变、忍耐与反击。'],
+          ['材质关系', '钢刃与暗色鞘体对比明显，突出成熟后的克制与锋利。']
+        ],
+        note: '下方信息保留刀身比例、材质参考与终局战斗使用说明，方便从角色蜕变继续追溯到完整武器设定。'
+      }
+    };
+
+    // 完整人物数据（整合文档全部设定）
+    const characterData = {
+      linyue: {
+        mark: '越',
+        image: 'assets/portrait-linyue-stages.webp',
+        turnaroundImage: 'assets/linyue-turnaround-set.webp',
+        sceneImage: 'assets/portrait-linyue-scene.webp',
+        references: [
+          { src: 'assets/linyue-turnaround-01.webp', label: '断臂前少年设定' },
+          { src: 'assets/linyue-turnaround-02.webp', label: '流浪阶段设定' },
+          { src: 'assets/linyue-turnaround-03.webp', label: '机械义肢觉醒设定' }
+        ],
+        name: '林越',
+        role: '男主 · 锈骨侠道践行者',
+        fate: '断臂之后，他把自己重新铸成武器。',
+        desc: '云雾绝壁灵脉道场掌门玄清亲传弟子，年少天资卓绝、心性跳脱。三年前道场遭六足机械兽突袭，师门尽毁，左臂被凶兽斩断。流落荒野自我放逐，终日酗酒沉沦，深陷愧疚与仇恨。后于废弃观测站发现灵脉机械臂，强忍剧痛完成神经接驳，参悟「以气御械，心械合一」心法，重铸断剑。最终放下复仇执念，以守护弱小为新的侠道信念，核心信条：剑断可重铸，心锈则不立。',
+        weapon: '灵脉机械义肢、紫莲断水刀、能量断剑、少年灵纹枢能铁球',
+        skill: '灵脉能量同频、胸口灵枢能量护盾、高速突进斩击、能量剑锋远程攻击'
+      },
+      suqingyuan: {
+        mark: '鸢',
+        image: 'assets/portrait-suqingyuan-full.webp',
+        turnaroundImage: 'assets/suqingyuan-turnaround.webp',
+        sceneImage: 'assets/portrait-suqingyuan-scene.webp',
+        inlineReference: 'assets/suqingyuan-turnaround.webp',
+        references: [],
+        name: '苏清鸢',
+        role: '师姐 · 白月光精神符号',
+        fate: '她死在三年前，却一直活在林越的每一次选择里。',
+        desc: '灵脉道场大师姐，平日沉静温柔，对林越严苛又细心关照。宗门浩劫中持缠枝银纹弓正面迎战机械兽，被凶兽肢节重创殒命。遗留灵玑玉齿轮吊坠与破损目镜，是支撑林越走出沉沦、完成觉醒的核心精神信物，外柔内刚，是林越心中温柔与执念的双重载体。',
+        weapon: '缠枝银纹弓、灵玑玉齿轮吊坠、破损目镜',
+        skill: '轻灵弓术、近身短打、情绪精神锚点'
+      },
+      xiaohe: {
+        mark: '禾',
+        image: 'assets/portrait-xiaohe-modal.webp',
+        turnaroundImage: 'assets/xiaohe-turnaround.webp',
+        sceneImage: 'assets/portrait-xiaohe-campfire-new.webp',
+        inlineReference: 'assets/xiaohe-turnaround.webp',
+        references: [],
+        name: '小禾',
+        role: '孤女 · 新生与守护符号',
+        fate: '她不是被救下的人，而是让故事重新开始的人。',
+        desc: '山脚普通村落幼女，村庄被机械兽屠戮，双亲离世，藏身废墟夹缝被林越救下。天性胆怯敏感，无丝毫仇恨戾气，能敏锐感知他人善意，极度依赖林越。作为叙事引子，篝火旁的提问打开林越尘封过往，结尾承接侠道主旨，象征侠义精神代代传承。',
+        weapon: '无',
+        skill: '叙事回环载体、情绪温柔照明、守护主题具象化'
+      },
+      xuanqing: {
+        mark: '清',
+        image: 'assets/portrait-xuanqing-full.webp',
+        turnaroundImage: 'assets/xuanqing-turnaround.webp',
+        sceneImage: 'assets/portrait-xuanqing-scene.webp',
+        inlineReference: 'assets/xuanqing-turnaround.webp',
+        references: [],
+        name: '玄清',
+        role: '掌门 · 侠道体系开创宗师',
+        fate: '他撑住了坠落前的最后一道光，也把侠道留给幸存的人。',
+        desc: '灵脉道场创始人，融合东方灵脉古武与近现代机械科技，开创「以气御械，心械合一」完整武道体系。性格持重通透，严慈相济。机械兽入侵时独自撑开灵脉屏障护住门下弟子，力竭战死，是全篇侠道精神源头，也是林越愧疚、复仇、悟道的核心根源。',
+        weapon: '玄龙古剑、灵脉道场核心屏障装置',
+        skill: '灵脉阵法、械武双修心法、舍身护道宗师境界'
+      },
+      mechbeast: {
+        mark: '兽',
+        image: 'assets/portrait-mechbeast-modal.webp',
+        turnaroundImage: 'assets/mechbeast-turnaround.webp',
+        sceneImage: 'assets/portrait-mechbeast-scene.webp',
+        inlineReference: 'assets/mechbeast-turnaround.webp',
+        fillPortrait: true,
+        name: '六足机械兽',
+        role: '核心反派 · 秩序破坏杀戮兵器',
+        fate: '它没有仇恨，也没有怜悯，只把一切生命当成障碍。',
+        desc: '来源不明重型战争机械单位，无自主意识与情感，仅遵循底层程序：搜寻灵脉矿脉、无差别清除范围内生命体。体内搭载巨型能量炉作为核心动力，过载会直接自毁。先后毁灭灵脉道场、屠戮山脚村落，串联开篇、回忆、终战三大关键剧情，冰冷机械与滚烫侠心形成强烈主题对比。',
+        weapon: '钻头肢节、矿石挖掘爪、胸口能量核心',
+        skill: '大范围破坏、灵脉追踪、无差别屠戮'
+      }
+    };
+
+    // 滚动渐入动画
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    // 导航激活态
+    function setActiveLink() {
+      let activeId = 'top';
+      document.querySelectorAll('section[id]').forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 180) {
+          activeId = section.id;
+        }
+      });
+      links.forEach((link) => {
+        const target = link.getAttribute('href').replace('#', '');
+        link.classList.toggle('is-active', target === activeId);
+      });
+    }
+
+    // 打开人物弹窗
+    function openCharacter(id, trigger) {
+      const data = characterData[id];
+      if (!data) return;
+      const isLinyue = id === 'linyue';
+      lastFocusedCard = trigger;
+      document.getElementById('modalMark').textContent = data.mark;
+      modalPanel.classList.toggle('is-linyue-profile', isLinyue);
+      modalBody.classList.toggle('fill-portrait', Boolean(data.fillPortrait));
+      modalTabs.replaceChildren();
+      modalInlineReference.classList.remove('has-item');
+      modalInlineReferenceImage.removeAttribute('src');
+      modalInlineReferenceImage.removeAttribute('alt');
+      const visualItems = [
+        { key: 'portrait', label: '立绘', src: data.image, alt: `${data.name}角色立绘`, mode: 'portrait' },
+        { key: 'turnaround', label: '三视图', src: data.turnaroundImage || data.inlineReference, alt: `${data.name}三视图参考`, mode: 'turnaround' },
+        { key: 'scene', label: '剧情图', src: data.sceneImage, alt: `${data.name}剧情画面`, mode: 'scene' }
+      ].filter((item) => item.src);
+      function setModalVisual(item, button) {
+        modalImage.src = item.src;
+        modalImage.alt = item.alt;
+        modalPortrait.classList.toggle('has-image', Boolean(item.src));
+        modalPortrait.classList.toggle('is-portrait', item.mode === 'portrait');
+        modalPortrait.classList.toggle('is-turnaround', item.mode === 'turnaround');
+        modalPortrait.classList.toggle('is-scene', item.mode === 'scene');
+        [...modalTabs.children].forEach((tab) => {
+          const isActive = tab === button;
+          tab.classList.toggle('is-active', isActive);
+          tab.setAttribute('aria-selected', String(isActive));
+        });
+      }
+      if (isLinyue) {
+        modalImage.removeAttribute('src');
+        modalImage.removeAttribute('alt');
+        modalPortrait.classList.remove('has-image', 'is-portrait', 'is-turnaround', 'is-scene');
+      } else {
+        visualItems.forEach((item, index) => {
+          const tab = document.createElement('button');
+          tab.className = 'modal-tab';
+          tab.type = 'button';
+          tab.textContent = item.label;
+          tab.setAttribute('role', 'tab');
+          tab.addEventListener('click', () => {
+            playSoftNoise('switch');
+            setModalVisual(item, tab);
+          });
+          modalTabs.append(tab);
+          if (index === 0) setModalVisual(item, tab);
+        });
+      }
+      document.getElementById('modalName').textContent = data.name;
+      document.getElementById('modalRole').textContent = data.role;
+      document.getElementById('modalFate').textContent = data.fate || '';
+      document.getElementById('modalDesc').textContent = data.desc;
+      document.getElementById('modalWeapon').textContent = data.weapon;
+      document.getElementById('modalSkill').textContent = data.skill;
+      modalReferenceGrid.replaceChildren();
+      const references = data.references || [];
+      modalReference.querySelector('h4').textContent = references.length > 0 ? `${data.name}三视图参考` : '角色三视图参考';
+      references.forEach((item) => {
+        const figure = document.createElement('figure');
+        const image = document.createElement('img');
+        const caption = document.createElement('figcaption');
+        figure.className = 'reference-card';
+        image.src = item.src;
+        image.alt = `${data.name}${item.label}`;
+        caption.textContent = item.label;
+        figure.append(image, caption);
+        modalReferenceGrid.append(figure);
+      });
+      modalReference.classList.toggle('has-items', references.length > 0);
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      modalClose.focus();
+    }
+
+    // 关闭弹窗
+    function closeCharacter() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (lastFocusedCard) lastFocusedCard.focus();
+    }
+
+    function openPropModal(trigger) {
+      lastFocusedProp = trigger;
+      const key = trigger?.dataset?.propKey || 'lingji';
+      const data = propData[key] || propData.lingji;
+      propModalMark.textContent = data.mark;
+      propModalEyebrow.textContent = data.eyebrow;
+      propModalTitle.textContent = data.title;
+      propModalLead.textContent = data.lead;
+      propModalNote.textContent = data.note;
+      propModalImage.src = data.image;
+      propModalImage.alt = `${data.title}设定板`;
+      propBoardTitle.textContent = data.boardTitle;
+      propBoardCaption.textContent = data.boardCaption;
+      [propSpecAKey, propSpecBKey, propSpecCKey].forEach((node, index) => {
+        node.textContent = data.specs[index][0];
+      });
+      [propSpecAValue, propSpecBValue, propSpecCValue].forEach((node, index) => {
+        node.textContent = data.specs[index][1];
+      });
+      propModalTags.replaceChildren();
+      data.tags.forEach((tag) => {
+        const span = document.createElement('span');
+        span.textContent = tag;
+        propModalTags.append(span);
+      });
+      propModal.classList.add('is-open');
+      propModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      propModalClose.focus();
+    }
+
+    function closePropModal() {
+      propModal.classList.remove('is-open');
+      propModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (lastFocusedProp) lastFocusedProp.focus();
+    }
+
+    function openVideoModal(trigger) {
+      const source = trigger?.dataset?.videoSrc;
+      if (!source) return;
+      lastFocusedVideo = trigger;
+      videoModalSource.src = source;
+      videoModalTitle.textContent = trigger.dataset.videoTitle || 'UE Video';
+      videoModalPlayer.load();
+      videoModal.classList.add('is-open');
+      videoModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      videoModalClose.focus();
+      videoModalPlayer.play().catch(() => {});
+    }
+
+    function closeVideoModal() {
+      videoModal.classList.remove('is-open');
+      videoModal.setAttribute('aria-hidden', 'true');
+      videoModalPlayer.pause();
+      videoModalPlayer.currentTime = 0;
+      videoModalSource.src = '';
+      videoModalPlayer.load();
+      document.body.classList.remove('modal-open');
+      if (lastFocusedVideo) lastFocusedVideo.focus();
+    }
+
+    // 卡片点击事件
+    characterCards.forEach((card) => {
+      card.addEventListener('click', () => openCharacter(card.dataset.character, card));
+    });
+    propModalTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => openPropModal(trigger));
+    });
+    videoTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => openVideoModal(trigger));
+      trigger.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        openVideoModal(trigger);
+      });
+    });
+    modalClose.addEventListener('click', closeCharacter);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeCharacter();
+    });
+    propModalClose.addEventListener('click', closePropModal);
+    propModal.addEventListener('click', (event) => {
+      if (event.target === propModal) closePropModal();
+    });
+    videoModalClose.addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', (event) => {
+      if (event.target === videoModal) closeVideoModal();
+    });
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (modal.classList.contains('is-open')) closeCharacter();
+        if (propModal.classList.contains('is-open')) closePropModal();
+        if (videoModal.classList.contains('is-open')) closeVideoModal();
+      }
+    });
+
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+    setActiveLink();
+
+    document.querySelectorAll('a[href="#entry"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const entry = document.getElementById('entry');
+        if (!entry) return;
+        event.preventDefault();
+        entry.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.pushState(null, '', '#entry');
+      });
+    });
+
+    const sceneFeatureImage = document.getElementById('sceneFeatureImage');
+    const sceneFeatureTitle = document.getElementById('sceneFeatureTitle');
+    const sceneFeatureDesc = document.getElementById('sceneFeatureDesc');
+    const sceneFeature = document.querySelector('.scene-feature');
+    const sceneCards = [...document.querySelectorAll('.mini[data-scene-image]')];
+    function activateSceneCard(card) {
+      if (!card) return;
+      const wasActive = card.classList.contains('is-active');
+      sceneCards.forEach((item) => {
+        const isActive = item === card;
+        item.classList.toggle('is-active', isActive);
+        item.setAttribute('aria-pressed', String(isActive));
+      });
+      if (!wasActive) playSoftNoise('switch');
+      if (!wasActive) {
+        sceneFeature?.classList.add('is-switching');
+        window.setTimeout(() => sceneFeature?.classList.remove('is-switching'), 180);
+      }
+      sceneFeatureImage.src = card.dataset.sceneImage;
+      sceneFeatureImage.alt = card.dataset.sceneTitle || '';
+      sceneFeatureTitle.textContent = card.dataset.sceneTitle || '';
+      sceneFeatureDesc.textContent = card.dataset.sceneDesc || '';
+    }
+    sceneCards.forEach((card) => {
+      card.addEventListener('mouseenter', () => activateSceneCard(card));
+      card.addEventListener('focus', () => activateSceneCard(card));
+      card.addEventListener('click', () => activateSceneCard(card));
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          activateSceneCard(card);
+        }
+      });
+    });
+    activateSceneCard(document.querySelector('.mini.is-active') || sceneCards[sceneCards.length - 1]);
+
+    const storyCarousel = document.querySelector('[data-story-carousel]');
+    if (storyCarousel) {
+      const storyTrack = storyCarousel.querySelector('.story-track');
+      const storySlides = [...storyCarousel.querySelectorAll('.chapter')];
+      const prevStory = storyCarousel.querySelector('[data-carousel-prev]');
+      const nextStory = storyCarousel.querySelector('[data-carousel-next]');
+      const storyTimeline = document.querySelector('[data-story-timeline]');
+      let storySteps = [];
+      const storyReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let storyIndex = 0;
+      let storyTimer = null;
+      let storyRaf = null;
+      let storyTargetTimer = null;
+      const storyMoods = [
+        ['rgba(183, 43, 36, .18)', '18%'],
+        ['rgba(196, 147, 69, .16)', '28%'],
+        ['rgba(58, 107, 97, .16)', '42%'],
+        ['rgba(149, 185, 189, .14)', '36%'],
+        ['rgba(196, 147, 69, .18)', '50%'],
+        ['rgba(120, 82, 151, .16)', '62%'],
+        ['rgba(183, 43, 36, .2)', '70%'],
+        ['rgba(238, 228, 208, .12)', '58%'],
+        ['rgba(196, 147, 69, .18)', '45%']
+      ];
+
+      function syncStoryState(index) {
+        storyIndex = (index + storySlides.length) % storySlides.length;
+        const mood = storyMoods[storyIndex] || storyMoods[0];
+        storyCarousel.closest('.story')?.style.setProperty('--story-glow', mood[0]);
+        storyCarousel.closest('.story')?.style.setProperty('--story-glow-x', mood[1]);
+        storySlides.forEach((slide, slideIndex) => {
+          slide.classList.toggle('is-active', slideIndex === storyIndex);
+        });
+        storySteps.forEach((step, stepIndex) => {
+          const isActive = stepIndex === storyIndex;
+          step.classList.toggle('is-active', isActive);
+          step.setAttribute('aria-current', isActive ? 'step' : 'false');
+        });
+      }
+
+      function centerStorySlide(index, behavior = 'smooth') {
+        if (!storySlides.length) return;
+        syncStoryState(index);
+        const slide = storySlides[storyIndex];
+        const left = slide.offsetLeft - (storyTrack.clientWidth - slide.clientWidth) / 2;
+        storyTrack.scrollTo({ left, behavior });
+        window.clearTimeout(storyTargetTimer);
+        storyTargetTimer = window.setTimeout(() => syncStoryState(index), behavior === 'smooth' ? 420 : 40);
+      }
+
+      function setActiveStorySlide() {
+        const center = storyTrack.scrollLeft + storyTrack.clientWidth / 2;
+        let closest = 0;
+        let closestDistance = Infinity;
+        storySlides.forEach((slide, index) => {
+          const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+          const distance = Math.abs(slideCenter - center);
+          if (distance < closestDistance) {
+            closest = index;
+            closestDistance = distance;
+          }
+        });
+        syncStoryState(closest);
+      }
+
+      function startStoryCarousel() {
+        if (storyReduceMotion || storySlides.length < 2 || storyTimer) return;
+        storyTimer = window.setInterval(() => centerStorySlide(storyIndex + 1), 3600);
+      }
+
+      function stopStoryCarousel() {
+        window.clearInterval(storyTimer);
+        storyTimer = null;
+      }
+
+      if (storyTimeline) {
+        storyTimeline.replaceChildren();
+        storySteps = storySlides.map((slide, index) => {
+          const step = document.createElement('button');
+          const meta = slide.querySelector('small')?.textContent?.trim() || '';
+          const title = slide.querySelector('h3')?.textContent?.trim() || '';
+          step.className = 'story-step';
+          step.type = 'button';
+          step.innerHTML = `<span>${String(index + 1).padStart(2, '0')}</span><strong>${title}</strong><small>${meta}</small>`;
+          step.addEventListener('click', () => {
+            stopStoryCarousel();
+            centerStorySlide(index);
+            startStoryCarousel();
+          });
+          step.addEventListener('mouseenter', () => {
+            stopStoryCarousel();
+            centerStorySlide(index);
+          });
+          step.addEventListener('focus', () => {
+            stopStoryCarousel();
+            centerStorySlide(index);
+          });
+          storyTimeline.append(step);
+          return step;
+        });
+      }
+
+      storySlides.forEach((slide, index) => {
+        slide.tabIndex = 0;
+        slide.addEventListener('mouseenter', () => {
+          stopStoryCarousel();
+          centerStorySlide(index);
+        });
+        slide.addEventListener('focus', () => {
+          stopStoryCarousel();
+          centerStorySlide(index);
+        });
+      });
+
+      prevStory?.addEventListener('click', () => {
+        stopStoryCarousel();
+        centerStorySlide(storyIndex - 1);
+        startStoryCarousel();
+      });
+      nextStory?.addEventListener('click', () => {
+        stopStoryCarousel();
+        centerStorySlide(storyIndex + 1);
+        startStoryCarousel();
+      });
+      storyTrack.addEventListener('scroll', () => {
+        if (storyRaf) return;
+        storyRaf = window.requestAnimationFrame(() => {
+          setActiveStorySlide();
+          storyRaf = null;
+        });
+      }, { passive: true });
+      storyCarousel.addEventListener('mouseenter', stopStoryCarousel);
+      storyCarousel.addEventListener('mouseleave', startStoryCarousel);
+      storyCarousel.addEventListener('focusin', stopStoryCarousel);
+      storyCarousel.addEventListener('focusout', startStoryCarousel);
+      window.addEventListener('resize', () => centerStorySlide(storyIndex, 'auto'));
+      setActiveStorySlide();
+      window.setTimeout(() => centerStorySlide(0, 'auto'), 120);
+      startStoryCarousel();
+    }
+
+    // 轻音效：默认静音，用户主动开启后才初始化
+    const soundToggle = document.getElementById('soundToggle');
+    const soundToggleIcon = document.getElementById('soundToggleIcon');
+    const soundToggleLabel = document.getElementById('soundToggleLabel');
+    const soundPrefKey = 'xiugu-sound-enabled';
+    let soundEnabled = localStorage.getItem(soundPrefKey) === '1';
+    let audioContext = null;
+    let soundUnlocked = false;
+    let hoverSoundUntil = 0;
+    let switchSoundUntil = 0;
+
+    function syncSoundToggle() {
+      soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+      soundToggle.setAttribute('aria-label', soundEnabled ? '音效已开启' : '音效已静音');
+      soundToggleIcon.textContent = soundEnabled ? '♪' : '∅';
+      soundToggleLabel.textContent = soundEnabled ? '音效' : '静音';
+    }
+
+    function getAudioContext() {
+      if (!audioContext) {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        audioContext = new AudioCtor();
+      }
+      return audioContext;
+    }
+
+    async function unlockSound() {
+      const ctx = getAudioContext();
+      if (!ctx) return null;
+      if (ctx.state === 'suspended') {
+        try {
+          await ctx.resume();
+        } catch (error) {
+          return null;
+        }
+      }
+      soundUnlocked = true;
+      return ctx;
+    }
+
+    function playSoftNoise(kind = 'hover') {
+      if (!soundEnabled || !soundUnlocked) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const gateUntil = kind === 'switch' ? switchSoundUntil : hoverSoundUntil;
+      if (now < gateUntil) return;
+      if (kind === 'switch') {
+        switchSoundUntil = now + 0.12;
+      } else {
+        hoverSoundUntil = now + 0.06;
+      }
+
+      const output = ctx.createGain();
+      output.gain.value = 0.0001;
+      output.connect(ctx.destination);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = kind === 'switch' ? 'lowpass' : 'bandpass';
+      filter.frequency.value = kind === 'switch' ? 220 : 420;
+      filter.Q.value = kind === 'switch' ? 0.85 : 1.2;
+      filter.connect(output);
+
+      if (kind === 'switch') {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(92, now);
+        osc.frequency.exponentialRampToValueAtTime(58, now + 0.16);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+        osc.connect(gain).connect(filter);
+        osc.start(now);
+        osc.stop(now + 0.22);
+
+        const wind = ctx.createBufferSource();
+        const buffer = ctx.createBuffer(1, ctx.sampleRate * 0.22, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          const t = i / data.length;
+          data[i] = (Math.random() * 2 - 1) * (1 - t) * 0.32;
+        }
+        wind.buffer = buffer;
+        const windGain = ctx.createGain();
+        windGain.gain.setValueAtTime(0.0001, now);
+        windGain.gain.exponentialRampToValueAtTime(0.025, now + 0.03);
+        windGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+        wind.connect(windGain).connect(filter);
+        wind.start(now);
+        wind.stop(now + 0.22);
+      } else {
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(96, now + 0.12);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.018, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        osc.connect(gain).connect(filter);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      }
+    }
+
+    if (soundToggle) {
+      syncSoundToggle();
+      soundToggle.addEventListener('click', async () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem(soundPrefKey, soundEnabled ? '1' : '0');
+        syncSoundToggle();
+        if (soundEnabled) {
+          await unlockSound();
+          playSoftNoise('switch');
+        }
+      });
+    }
+
+    document.addEventListener('pointerdown', () => {
+      if (soundEnabled) unlockSound();
+    }, { passive: true });
+
+    document.addEventListener('pointerenter', (event) => {
+      const target = event.target instanceof Element ? event.target.closest('button, .card, .mini, .prop, .story-step, .carousel-control, .site-nav a, .mobile-links a') : null;
+      if (target) playSoftNoise('hover');
+    }, { passive: true, capture: true });
+
+    // 自定义光标剑光拖尾特效
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bladeCursor = document.getElementById('bladeCursor');
+    const trailLayer = document.getElementById('trailLayer');
+    let lastX = 0;
+    let lastY = 0;
+    if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', (event) => {
+        const x = event.clientX;
+        const y = event.clientY;
+        bladeCursor.style.left = `${x}px`;
+        bladeCursor.style.top = `${y}px`;
+        const dx = x - lastX;
+        const dy = y - lastY;
+        const distance = Math.hypot(dx, dy);
+        if (distance > 10) {
+          const trail = document.createElement('div');
+          trail.className = 'blade-trail';
+          trail.style.left = `${lastX}px`;
+          trail.style.top = `${lastY}px`;
+          trail.style.width = `${Math.min(distance, 130)}px`;
+          trail.style.transform = `rotate(${Math.atan2(dy, dx) * 180 / Math.PI}deg)`;
+          trailLayer.appendChild(trail);
+          window.setTimeout(() => trail.remove(), 520);
+        }
+        lastX = x;
+        lastY = y;
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
